@@ -8,31 +8,2194 @@
 <style>
 :root{--bg:#f4f6f3;--card:#fff;--ink:#17251f;--muted:#68766f;--green:#245b43;--line:#e3e9e4;--red:#b34444;--gold:#b78a37;--header:#17251f}
 *{box-sizing:border-box}
-body{margin:0;background:var(--bg);color:var(--ink);font:14px system-ui,-apple-system,Segoe UI,sans-serif}
-header{background:var(--header);color:white;padding:11px 16px;position:sticky;top:0;z-index:3}
-.head-row{max-width:1080px;margin:auto;display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
-header .sub{color:#c5d2ca;font-size:10px;letter-spacing:1.2px}
-h1{margin:1px 0 0;font-size:19px}
-.user-pill{background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.22);color:#fff;border-radius:999px;padding:6px 12px;font-size:12px;cursor:pointer;display:inline-flex;align-items:center;gap:6px}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px system-ui,-apple-system,Segoe UI,sans-serif}
+header{background:var(--header);color:white;padding:18px 18px 16px;position:sticky;top:0;z-index:3}
+.head-row{max-width:850px;margin:auto;display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
+header .sub{color:#c5d2ca;font-size:11px;letter-spacing:1.3px}
+h1{margin:2px 0 0;font-size:22px}
+.user-pill{background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.22);color:#fff;border-radius:999px;padding:7px 13px;font-size:12px;cursor:pointer;display:inline-flex;align-items:center;gap:6px}
 .user-pill:hover{background:rgba(255,255,255,.2)}
 .dot{width:8px;height:8px;border-radius:50%;background:#f5b041;display:inline-block}
 .dot.online{background:#4cd964}
-.wrap{max-width:1080px;margin:auto;padding:12px 14px}
-nav{display:flex;gap:6px;flex-wrap:wrap;padding:4px 0 12px}
-nav button{white-space:nowrap;border:1px solid var(--line);background:white;border-radius:18px;padding:6px 11px;font-size:13px;color:var(--ink);cursor:pointer}
+.wrap{max-width:850px;margin:auto;padding:16px}
+nav{display:flex;gap:7px;overflow:auto;padding:10px 0 15px}
+nav button{white-space:nowrap;border:1px solid var(--line);background:white;border-radius:22px;padding:9px 13px;color:var(--ink);cursor:pointer}
 nav button.active{background:var(--green);color:white;border-color:var(--green)}
-.cards{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-bottom:10px}
-.cards-2{display:grid;grid-template-columns:repeat(2,1fr);gap:8px;margin-bottom:10px}
-.cards-3{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:10px}
-.card,.panel{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:11px 13px;margin-bottom:10px}
-.cards .card,.cards-2 .card,.cards-3 .card{margin-bottom:0}
-.kicker{color:var(--muted);font-size:11px}
-.value{font-size:19px;font-weight:750;margin-top:2px}
+.cards{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}
+.cards-3{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.card,.panel{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:15px;margin-bottom:12px}
+.kicker{color:var(--muted);font-size:12px}
+.value{font-size:22px;font-weight:750;margin-top:4px}
 .green{color:var(--green)}
 .red{color:var(--red)}
-h2{font-size:15px;margin:0 0 9px}
-.grid{display:grid;grid-template-columns:1fr 1fr;gap:8px}
-.grid-3{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
-.grid-4{display:grid;grid-template-columns:2fr 1fr 1fr auto;gap:8px;align-items:end}
-label{display:block;font-size:11px;color:var(--muted);margin:6px 0 3px}
-input,select,textarea{width:100%;padding:8px 10px;border:1px solid #d8e1da;border-radius:8px;background:white;font:inherit;color:var(--ink
+h2{font-size:18px;margin:5px 0 13px}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.grid-3{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+label{display:block;font-size:12px;color:var(--muted);margin:8px 0 5px}
+input,select,textarea{width:100%;padding:11px;border:1px solid #d8e1da;border-radius:10px;background:white;font:inherit;color:var(--ink)}
+button.primary{background:var(--green);color:white;border:0;border-radius:11px;padding:12px 15px;font-weight:650;width:100%;margin-top:12px;cursor:pointer}
+button.ghost{background:white;border:1px solid var(--line);border-radius:10px;padding:9px 12px;color:var(--ink);cursor:pointer}
+.hidden{display:none!important}
+.item{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:11px 0;border-bottom:1px solid var(--line)}
+.item:last-child{border:0}
+.small{font-size:12px;color:var(--muted)}
+.benefit{border-left:4px solid var(--gold)}
+.notice{background:#fff7e8;border:1px solid #f0dfbd;padding:11px;border-radius:12px;color:#70551f;font-size:13px}
+.actions{display:flex;gap:8px;flex-wrap:wrap}
+.actions button{flex:1}
+.footer{font-size:11px;color:var(--muted);text-align:center;padding:20px}
+.badge{display:inline-block;padding:2px 8px;border-radius:999px;font-size:11px;font-weight:650}
+.badge-open{background:#fdecec;color:var(--red)}
+.badge-paid{background:#e7f3ed;color:var(--green)}
+input[type=color]{height:48px;padding:4px;cursor:pointer;background:var(--card)}
+.modal-bg{position:fixed;inset:0;background:rgba(15,25,20,.58);display:flex;align-items:center;justify-content:center;padding:16px;z-index:20}
+.modal-card{background:var(--card);border-radius:18px;max-width:460px;width:100%;padding:20px;box-shadow:0 18px 40px rgba(0,0,0,.22);max-height:92vh;overflow:auto}
+@media(max-width:600px){.grid,.grid-3,.cards-3{grid-template-columns:1fr}.value{font-size:20px}}
+</style>
+</head>
+<body>
+<header>
+  <div class="head-row">
+    <div>
+      <div class="sub">CONTROLE FINANCEIRO PESSOAL</div>
+      <h1>Meu Financeiro</h1>
+    </div>
+    <button type="button" class="user-pill" id="btnAbrirCloud">
+      <span class="dot" id="cloudDot"></span>
+      <span id="cloudBadgeText">Conectar Usuário</span>
+    </button>
+  </div>
+</header>
+
+<div id="modalCloud" class="modal-bg hidden">
+  <div class="modal-card">
+    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px">
+      <h2 style="margin:0">Conta e Sincronização</h2>
+      <button type="button" class="ghost" style="padding:5px 10px" id="btnFecharCloud">Fechar</button>
+    </div>
+    <p class="small">Use o mesmo <b>Usuário</b>, <b>PIN</b> e <b>URL do Firebase</b> no computador e no celular para manter tudo sincronizado automaticamente.</p>
+    <label>URL do Firebase Realtime Database</label>
+    <input id="fbUrl" placeholder="https://meu-financeiro2026-default-rtdb.firebaseio.com">
+    <div class="grid">
+      <div>
+        <label>Seu Usuário (ex.: lilianm)</label>
+        <input id="fbUser" placeholder="Sem espaços ou acentos" autocomplete="username">
+      </div>
+      <div>
+        <label>Seu PIN (4 a 6 números)</label>
+        <input id="fbPin" type="password" inputmode="numeric" maxlength="8" placeholder="Ex.: 1234" autocomplete="current-password">
+      </div>
+    </div>
+    <button type="button" class="primary" onclick="conectarCloud()">Conectar e Sincronizar</button>
+    <div class="actions" style="margin-top:8px">
+      <button type="button" class="ghost" onclick="puxarDoFirebase()">Atualizar agora</button>
+      <button type="button" class="ghost" onclick="desconectarCloud()">Sair da conta</button>
+    </div>
+    <p id="fbStatus" class="small" style="margin-top:10px">Modo local ativo (ainda não conectado à nuvem).</p>
+  </div>
+</div>
+
+<div class="wrap">
+<nav id="nav">
+  <button type="button" class="active" data-tab="inicio">Visão geral</button>
+  <button type="button" data-tab="devedor">Devedor no mês</button>
+  <button type="button" data-tab="mov">Lançamentos</button>
+  <button type="button" data-tab="benef">Vale</button>
+  <button type="button" data-tab="cartoes">Cartões</button>
+  <button type="button" data-tab="acordos">Contas e parcelas</button>
+  <button type="button" data-tab="dividas">Fiados e empréstimos</button>
+  <button type="button" data-tab="fixas">Contas fixas</button>
+  <button type="button" data-tab="servicos">Serviços utilizados</button>
+  <button type="button" data-tab="metas">Metas</button>
+  <button type="button" data-tab="rel">Relatórios</button>
+  <button type="button" data-tab="config">Planilha / Nuvem</button>
+  <button type="button" data-tab="aparencia">Aparência</button>
+</nav>
+
+<section id="inicio">
+  <div class="cards">
+    <div class="card"><div class="kicker">Saldo do período</div><div class="value" id="saldo">R$ 0,00</div></div>
+    <div class="card"><div class="kicker">Receitas</div><div class="value green" id="receitas">R$ 0,00</div></div>
+    <div class="card"><div class="kicker">Despesas (Tudo que gastei)</div><div class="value red" id="despesas">R$ 0,00</div><div class="small" id="despesasDetalhe">Inclui lançamentos, cartões, fixas e serviços</div></div>
+    <div class="card"><div class="kicker">Lançamentos</div><div class="value" id="qtd">0</div></div>
+  </div>
+  <div class="panel"><h2>Resumo do mês</h2><div id="resumo" class="small">Adicione suas movimentações para começar.</div></div>
+  <div class="panel"><h2>Tudo que gastei no mês</h2><div id="tudoGastoMes" class="small">Nenhum gasto registrado neste mês.</div></div>
+  <div class="panel"><h2>Últimas movimentações</h2><div id="recentes" class="small">Nenhum lançamento ainda.</div></div>
+  <div class="notice" id="inicioAvisoSync">Clique em <b>Conectar Usuário</b> no topo para vincular seu usuário e sincronizar automaticamente entre computador e celular.</div>
+</section>
+
+<section id="devedor" class="hidden">
+  <div class="panel">
+    <h2>Consolidado Devedor no Mês</h2>
+    <p class="small">Reúne todas as contas e gastos do mês (lançamentos, faturas de cartão, contas parceladas, contas fixas, parcelas a pagar e serviços), <b>exceto gastos com Vale / refeição</b>.</p>
+    <label for="devedorMes">Selecione o mês de referência</label>
+    <input type="month" id="devedorMes" onchange="render()">
+  </div>
+  <div class="cards">
+    <div class="card"><div class="kicker">Total devedor no mês</div><div class="value red" id="devTotalMes">R$ 0,00</div><div class="small" id="devQtdMes">0 itens no mês</div></div>
+    <div class="card"><div class="kicker">Ainda em aberto no mês</div><div class="value" id="devAbertoMes">R$ 0,00</div><div class="small" id="devPagoMes">Já pago: R$ 0,00</div></div>
+  </div>
+  <div class="panel">
+    <h2>Resumo por tipo de conta</h2>
+    <div id="devResumoTipos" class="small">Nenhuma conta registrada para este mês.</div>
+  </div>
+  <div class="panel">
+    <h2>Detalhamento de todas as contas do mês</h2>
+    <div id="devListaContas" class="small">Nenhuma conta encontrada neste mês.</div>
+  </div>
+</section>
+
+<section id="mov" class="hidden">
+  <div class="panel">
+    <h2>Novo lançamento</h2>
+    <div class="grid">
+      <div><label>Tipo</label><select id="tipo"><option>Despesa</option><option>Receita</option></select></div>
+      <div><label>Data</label><input type="date" id="data"></div>
+    </div>
+    <label>Descrição</label><input id="descricao" placeholder="Ex.: mercado, salário, farmácia">
+    <div class="grid">
+      <div><label>Valor (R$)</label><input id="valor" type="number" min="0.01" step="0.01" placeholder="0,00"></div>
+      <div><label>Categoria</label><select id="categoria"><option>Alimentação</option><option>Moradia</option><option>Transporte</option><option>Saúde</option><option>Lazer</option><option>Beleza</option><option>Educação</option><option>Compras</option><option>Contas fixas</option><option>Dívidas</option><option>Salário</option><option>Renda extra</option><option>Outros</option></select></div>
+    </div>
+    <div class="grid">
+      <div><label>Forma de pagamento/recebimento</label><select id="forma"><option>Pix</option><option>Dinheiro</option><option>Débito</option><option>Crédito</option><option>Transferência</option><option>Boleto</option><option>Vale</option><option>Vale-alimentação (VA)</option><option>Vale-refeição (VR)</option></select></div>
+      <div><label>Observação</label><input id="obs" placeholder="Opcional"></div>
+    </div>
+    <button type="button" class="primary" onclick="addMov()">Registrar movimentação</button>
+  </div>
+  <div class="panel"><h2>Histórico</h2><div id="listaMov">Nenhum lançamento.</div></div>
+</section>
+
+<section id="benef" class="hidden">
+  <div class="cards">
+    <div class="card benefit"><div class="kicker">Saldo atual do Vale</div><div class="value green" id="saldoVale">R$ 0,00</div><div class="small">Total ganho menos gastos</div></div>
+    <div class="card benefit"><div class="kicker">Gasto no Vale (mês atual)</div><div class="value red" id="gastoValeMes">R$ 0,00</div><div class="small" id="ganhoValeMes">Ganho no mês: R$ 0,00</div></div>
+  </div>
+  <div class="panel">
+    <h2>Registrar valor ganho no Vale</h2>
+    <div class="grid">
+      <div><label>Data do recebimento</label><input type="date" id="valeDataCredito"></div>
+      <div><label>Valor ganho (R$)</label><input type="number" id="valeValorCredito" min="0.01" step="0.01" placeholder="0,00"></div>
+    </div>
+    <label>Descrição / Observação</label><input id="valeDescCredito" placeholder="Ex.: Crédito mensal do vale">
+    <button type="button" class="primary" onclick="creditarBeneficios()">Registrar ganho no Vale</button>
+  </div>
+  <div class="panel">
+    <h2>Anotar gasto no Vale</h2>
+    <div class="grid">
+      <div><label>Data do gasto</label><input type="date" id="valeDataGasto"></div>
+      <div><label>Valor gasto (R$)</label><input type="number" id="valeValorGasto" min="0.01" step="0.01" placeholder="0,00"></div>
+    </div>
+    <label>Onde gastou / Descrição</label><input id="valeDescGasto" placeholder="Ex.: Supermercado, almoço, padaria">
+    <button type="button" class="primary" onclick="gastarVale()">Registrar gasto no Vale</button>
+    <p class="small">Gastos lançados na aba Lançamentos com a forma "Vale" (ou VA/VR) também entram automaticamente aqui.</p>
+  </div>
+  <div class="panel">
+    <h2>Resumo mensal do Vale (Ganhos × Gastos)</h2>
+    <div id="resumoMensalVale" class="small">Nenhum registro mensal ainda.</div>
+  </div>
+  <div class="panel">
+    <h2>Histórico completo do Vale</h2>
+    <div id="histBenef" class="small">Nenhuma movimentação no Vale ainda.</div>
+  </div>
+</section>
+
+<section id="cartoes" class="hidden">
+  <div class="panel">
+    <h2>Cadastrar cartão</h2>
+    <label>Nome do cartão</label><input id="cartaoNome" placeholder="Ex.: Nubank, Santander, Inter">
+    <div class="grid">
+      <div><label>Banco / instituição</label><input id="cartaoBanco" placeholder="Opcional"></div>
+      <div><label>Limite total (R$)</label><input id="limite" type="number" min="0" step=".01"></div>
+    </div>
+    <div class="grid">
+      <div><label>Dia de fechamento</label><input id="fechamento" type="number" min="1" max="31"></div>
+      <div><label>Dia de vencimento</label><input id="venc" type="number" min="1" max="31"></div>
+    </div>
+    <button type="button" class="primary" onclick="addCartao()">Salvar cartão</button>
+  </div>
+  <div class="panel">
+    <h2>Registrar compra no cartão</h2>
+    <label>Qual cartão?</label><select id="compraCartao"></select>
+    <label>Descrição da compra</label><input id="compraDesc" placeholder="Ex.: mercado, farmácia, roupa">
+    <div class="grid">
+      <div><label>Categoria</label><select id="compraCategoria"><option>Alimentação</option><option>Mercado</option><option>Moradia</option><option>Transporte</option><option>Saúde</option><option>Lazer</option><option>Beleza</option><option>Educação</option><option>Compras</option><option>Outros</option></select></div>
+      <div><label>Data da compra</label><input id="compraData" type="date"></div>
+    </div>
+    <div class="grid">
+      <div><label>Valor total (R$)</label><input id="compraValor" type="number" min=".01" step=".01"></div>
+      <div><label>Número de parcelas</label><input id="compraN" type="number" min="1" value="1"></div>
+    </div>
+    <div class="grid">
+      <div><label>Mês da primeira fatura</label><input id="compraMes" type="month"></div>
+      <div><label>Vencimento da primeira fatura</label><input id="compraVenc" type="date"></div>
+    </div>
+    <button type="button" class="primary" onclick="addCompraCartao()">Registrar compra</button>
+    <p class="small">As parcelas serão distribuídas nas faturas mensais do cartão selecionado.</p>
+  </div>
+  <div class="cards">
+    <div class="card"><div class="kicker">Gastos nas faturas deste mês</div><div class="value" id="totalCartoesMes">R$ 0,00</div></div>
+    <div class="card"><div class="kicker">Total ainda pendente</div><div class="value" id="pendenteCartoes">R$ 0,00</div></div>
+  </div>
+  <div class="panel"><h2>Meus cartões</h2><div id="listaCartoes" class="small">Nenhum cartão cadastrado.</div></div>
+  <div class="panel"><h2>Compras e parcelas por cartão</h2><div id="listaCompras" class="small">Nenhuma compra cadastrada.</div></div>
+</section>
+
+<section id="acordos" class="hidden">
+  <div class="cards-3">
+    <div class="card">
+      <div class="kicker">Total de dívidas (Valor negociado)</div>
+      <div class="value" id="acTotalDividas">R$ 0,00</div>
+      <div class="small" id="acQtdContas">0 conta(s) cadastrada(s)</div>
+    </div>
+    <div class="card">
+      <div class="kicker">Valor restante dessas dívidas</div>
+      <div class="value red" id="acTotalRestante">R$ 0,00</div>
+      <div class="small" id="acTotalPagoGeral">Total já pago: R$ 0,00</div>
+    </div>
+    <div class="card">
+      <div class="kicker">Soma das parcelas (contas em aberto)</div>
+      <div class="value" id="acSomaParcelas">R$ 0,00</div>
+      <div class="small" id="acParcelasRestantesGeral">0 parcela(s) restante(s)</div>
+    </div>
+  </div>
+
+  <div class="panel">
+    <h2>Cadastrar conta / negociação parcelada</h2>
+    <div class="grid">
+      <div><label>Descrição / Credor</label><input id="acDescricao" placeholder="Ex.: Acordo Banco, Loja, Cartão atrasado"></div>
+      <div><label>Tipo</label><select id="acTipo"><option>Acordo / Renegociação</option><option>Parcelamento</option><option>Financiamento</option><option>Empréstimo</option><option>Compra parcelada</option><option>Outro</option></select></div>
+    </div>
+    <div class="grid-3">
+      <div><label>Data da negociação</label><input type="date" id="acDataNeg"></div>
+      <div><label>Valor original (R$)</label><input type="number" id="acValorOriginal" min="0" step="0.01" placeholder="0,00" oninput="atualizarPreviewAcordo()"></div>
+      <div><label>Desconto (R$)</label><input type="number" id="acDesconto" min="0" step="0.01" value="0" oninput="atualizarPreviewAcordo()"></div>
+    </div>
+    <div class="grid-3">
+      <div><label>Valor negociado (R$)</label><input type="number" id="acValorNegociado" min="0" step="0.01" readonly style="background:#f4f6f3;font-weight:650"></div>
+      <div><label>Entrada (R$)</label><input type="number" id="acEntrada" min="0" step="0.01" value="0" oninput="atualizarPreviewAcordo()"></div>
+      <div><label>Nº de parcelas</label><input type="number" id="acNumParcelas" min="1" step="1" value="1" oninput="atualizarPreviewAcordo()"></div>
+    </div>
+    <div class="grid-3">
+      <div><label>Valor da parcela (R$)</label><input type="number" id="acValorParcela" min="0" step="0.01" oninput="atualizarPreviewAcordo(true)"></div>
+      <div><label>Primeira cobrança</label><input type="date" id="acPrimeiraCobranca" onchange="atualizarPreviewAcordo()"></div>
+      <div><label>Término (automático)</label><input type="date" id="acTermino" readonly style="background:#f4f6f3;color:var(--muted)"></div>
+    </div>
+    <div class="grid-3">
+      <div><label>Parcelas já pagas (inicial)</label><input type="number" id="acParcelasPagasIni" min="0" step="1" value="0" oninput="atualizarPreviewAcordo()"></div>
+      <div><label>Status</label><select id="acStatus" onchange="atualizarPreviewAcordo()"><option value="Em aberto">Em aberto</option><option value="Quitada">Quitada</option></select></div>
+      <div><label>Quitada em</label><input type="date" id="acQuitadaEm"></div>
+    </div>
+    <div class="notice" id="acPreview" style="margin-top:10px">
+      Valor negociado: <b>R$ 0,00</b> · Parcela: <b>R$ 0,00</b> · Saldo restante: <b>R$ 0,00</b>
+    </div>
+    <button type="button" class="primary" onclick="addAcordo()">Salvar conta parcelada</button>
+  </div>
+
+  <div class="panel">
+    <h2>Minhas contas e parcelas</h2>
+    <div id="listaAcordos" class="small">Nenhuma conta parcelada cadastrada.</div>
+  </div>
+</section>
+
+<section id="dividas" class="hidden">
+  <div class="cards">
+    <div class="card"><div class="kicker">Tenho a receber</div><div class="value green" id="totalReceber">R$ 0,00</div></div>
+    <div class="card"><div class="kicker">Tenho a pagar</div><div class="value red" id="totalPagar">R$ 0,00</div></div>
+  </div>
+  <div class="panel">
+    <h2>Registrar fiado ou empréstimo</h2>
+    <div class="grid">
+      <div><label>Movimento</label><select id="divDirecao"><option value="receber">Eu tenho a receber</option><option value="pagar">Eu tenho a pagar</option></select></div>
+      <div><label>Tipo</label><select id="divTipo"><option>Empréstimo em dinheiro</option><option>Fiado / compra</option><option>Venda fiada</option><option>Outro</option></select></div>
+    </div>
+    <label>Nome da pessoa</label><input id="divPessoa" placeholder="Nome de quem deve ou de quem emprestou">
+    <label>Descrição</label><input id="divNome" placeholder="Ex.: dinheiro emprestado, compra no mercado">
+    <div class="grid">
+      <div>
+        <label>Parcela?</label>
+        <select id="divTemParcela" onchange="toggleCamposParcelaDivida()">
+          <option value="nao">Não (valor livre / sem parcelas)</option>
+          <option value="sim">Sim (parcelado)</option>
+        </select>
+      </div>
+      <div>
+        <label>Valor total (R$) <span class="small">(opcional — pode deixar em aberto)</span></label>
+        <input id="divValor" type="number" min="0" step="0.01" placeholder="Deixe vazio se estiver em aberto">
+      </div>
+    </div>
+    <div class="grid" id="divBlocoParcelas" style="display:none">
+      <div><label>Número de parcelas</label><input id="divParcelas" type="number" min="1" value="1"></div>
+      <div><label>Primeiro vencimento</label><input id="divVenc" type="date"></div>
+    </div>
+    <div class="grid">
+      <div id="divBlocoDataLivre"><label>Data do registro / previsão</label><input id="divDataLivre" type="date"></div>
+      <div><label>Observação</label><input id="divObs" placeholder="Opcional"></div>
+    </div>
+    <button type="button" class="primary" onclick="addDivida()">Salvar registro</button>
+    <p class="small">Você pode escolher se tem parcela (Sim/Não) e também deixar o valor em aberto para ir anotando conforme pagar ou receber.</p>
+  </div>
+  <div class="panel"><h2>Em aberto e histórico</h2><div id="listaDividas" class="small">Nenhum registro cadastrado.</div></div>
+</section>
+
+<section id="fixas" class="hidden">
+  <div class="panel">
+    <h2 id="fixFormTitulo">Adicionar conta fixa</h2>
+    <input type="hidden" id="fixEditId" value="">
+    <label>Nome da conta</label><input id="fixNome" placeholder="Ex.: internet, luz, aluguel">
+    <div class="grid">
+      <div><label>Valor mensal (R$)</label><input id="fixValor" type="number" min="0.01" step=".01" placeholder="0,00"></div>
+      <div><label>Dia de vencimento</label><input id="fixVenc" type="number" min="1" max="31" placeholder="Ex.: 10"></div>
+    </div>
+    <div class="actions">
+      <button type="button" class="primary" id="fixBtnSalvar" onclick="addFixa()">Salvar conta</button>
+      <button type="button" class="ghost hidden" id="fixBtnCancelar" style="margin-top:12px" onclick="cancelarEdicaoFixa()">Cancelar edição</button>
+    </div>
+  </div>
+
+  <div class="panel">
+    <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:8px">
+      <h2 style="margin:0">Contas fixas no mês</h2>
+      <div style="min-width:170px">
+        <input type="month" id="fixMesRef" onchange="render()" style="padding:7px 10px">
+      </div>
+    </div>
+    <p class="small">Marque se a conta foi paga neste mês, informe a data do pagamento e eventuais <b>juros por atraso</b> ou <b>desconto por antecipação</b>.</p>
+    <div class="cards" style="margin:10px 0">
+      <div class="card" style="margin:0;padding:12px"><div class="kicker">Total previsto no mês</div><div class="value" id="fixTotalPrevisto">R$ 0,00</div><div class="small" id="fixResumoQtd">0 conta(s)</div></div>
+      <div class="card" style="margin:0;padding:12px"><div class="kicker">Pago / Em aberto no mês</div><div class="value green" id="fixTotalPagoMes">R$ 0,00</div><div class="small" id="fixTotalAbertoMes">Em aberto: R$ 0,00</div></div>
+    </div>
+    <div id="listaFixas" class="small">Nenhuma conta fixa cadastrada.</div>
+  </div>
+</section>
+
+<section id="servicos" class="hidden">
+  <div class="panel">
+    <h2>Cadastrar serviço</h2>
+    <label>Nome do serviço</label><input id="servNome" placeholder="Ex.: Terapia">
+    <div class="grid">
+      <div><label>Valor por utilização (R$)</label><input id="servValor" type="number" min="0.01" step="0.01" placeholder="Ex.: 100,00"></div>
+      <div><label>Tipo / observação</label><input id="servObs" placeholder="Ex.: sessão individual"></div>
+    </div>
+    <button type="button" class="primary" onclick="addServico()">Salvar serviço</button>
+    <p class="small">Cadastre uma vez o serviço e seu valor unitário. Depois registre cada atendimento ou utilização.</p>
+  </div>
+  <div class="panel">
+    <h2>Registrar utilização</h2>
+    <label>Serviço</label><select id="usoServico"></select>
+    <div class="grid">
+      <div><label>Data de utilização</label><input id="usoData" type="date"></div>
+      <div><label>Quantidade de vezes</label><input id="usoQtd" type="number" min="1" step="1" value="1"></div>
+    </div>
+    <div class="grid">
+      <div><label>Situação</label><select id="usoStatus"><option value="utilizado">Já utilizei</option><option value="agendado">Agendado / previsto</option></select></div>
+      <div><label>Pagamento</label><select id="usoPago"><option value="nao">Ainda não pago</option><option value="sim">Já pago</option></select></div>
+    </div>
+    <button type="button" class="primary" onclick="addUsoServico()">Registrar utilização</button>
+    <p class="small">Pode lançar uma data futura como agendada. Quando acontecer, altere para “Já utilizei”.</p>
+  </div>
+  <div class="cards">
+    <div class="card"><div class="kicker">Utilizado neste mês</div><div class="value" id="servTotalMes">R$ 0,00</div><div class="small" id="servQtdMes">0 utilizações</div></div>
+    <div class="card"><div class="kicker">Pendente de pagamento</div><div class="value red" id="servPendente">R$ 0,00</div></div>
+  </div>
+  <div class="panel"><h2>Meus serviços</h2><div id="listaServicos" class="small">Nenhum serviço cadastrado.</div></div>
+  <div class="panel"><h2>Histórico de utilizações</h2><div id="listaUsos" class="small">Nenhuma utilização registrada.</div></div>
+</section>
+
+<section id="metas" class="hidden">
+  <div class="panel">
+    <h2>Criar meta de economia</h2>
+    <label>Nome da meta</label><input id="metaNome" placeholder="Ex.: Reserva de emergência, Viagem">
+    <div class="grid">
+      <div><label>Valor desejado (R$)</label><input type="number" id="metaValor" min="0.01" step=".01" placeholder="0,00" oninput="atualizarPreviewMeta()"></div>
+      <div><label>Parcelado em (meses)</label><input type="number" id="metaParcelas" min="1" step="1" value="1" oninput="atualizarPreviewMeta()"></div>
+    </div>
+    <div class="grid">
+      <div><label>Data de início</label><input type="date" id="metaInicio" onchange="atualizarPreviewMeta()"></div>
+      <div><label>Data de conclusão (automática)</label><input type="date" id="metaConclusao" readonly style="background:#f4f6f3;color:var(--muted)"></div>
+    </div>
+    <div class="notice" id="metaPreview" style="margin-top:10px">Valor estimado por parcela: <b>R$ 0,00</b></div>
+    <button type="button" class="primary" onclick="addMeta()">Criar meta</button>
+  </div>
+  <div class="panel"><h2>Minhas metas e parcelas</h2><div id="listaMetas" class="small">Nenhuma meta cadastrada.</div></div>
+</section>
+
+<section id="rel" class="hidden">
+  <div class="panel"><h2>Relatório por categoria</h2><div id="relatorio" class="small">Registre despesas para visualizar o relatório.</div></div>
+  <div class="panel"><h2>Exportar dados</h2><p class="small">Baixe um arquivo CSV compatível com Excel e Google Planilhas.</p><button type="button" class="primary" onclick="exportarCSV()">Baixar planilha CSV</button></div>
+</section>
+
+<section id="config" class="hidden">
+  <div class="panel">
+    <h2>Sincronização em Tempo Real (Firebase)</h2>
+    <p class="small">Conecte seu Usuário e PIN para que tudo o que você fizer no computador apareça na hora no celular e vice-versa.</p>
+    <button type="button" class="primary" onclick="abrirModalCloud()">Configurar Usuário e Nuvem</button>
+    <p id="cloudResumoConfig" class="small" style="margin-top:8px">Ainda não conectado.</p>
+  </div>
+  <div class="panel">
+    <h2>Conectar ao Google Planilhas (Opcional)</h2>
+    <p class="small">Se desejar também enviar uma cópia para uma planilha do Google, cole aqui a URL do Apps Script.</p>
+    <label>URL do Apps Script</label><input id="scriptUrl" placeholder="https://script.google.com/macros/s/.../exec">
+    <button type="button" class="primary" onclick="salvarUrl()">Salvar URL</button>
+    <button type="button" class="ghost" style="width:100%;margin-top:9px" onclick="syncAll()">Enviar registros pendentes</button>
+    <p id="syncStatus" class="small">Ainda não conectado.</p>
+  </div>
+  <div class="panel">
+    <h2>Privacidade e backup</h2>
+    <p class="small">Exporte um backup JSON sempre que quiser guardar uma cópia de segurança no seu aparelho.</p>
+    <button type="button" class="ghost" onclick="backup()">Baixar backup JSON</button>
+  </div>
+</section>
+
+<section id="aparencia" class="hidden">
+  <div class="panel">
+    <h2>Personalizar as cores</h2>
+    <p class="small">Escolha as cores do seu Meu Financeiro. As alterações aparecem na hora e ficam salvas neste navegador.</p>
+    <div class="grid">
+      <div><label for="corFundo">Fundo do aplicativo</label><input type="color" id="corFundo" value="#f4f6f3"></div>
+      <div><label for="corCartoes">Cartões e painéis</label><input type="color" id="corCartoes" value="#ffffff"></div>
+      <div><label for="corTexto">Texto principal</label><input type="color" id="corTexto" value="#17251f"></div>
+      <div><label for="corTopo">Cabeçalho</label><input type="color" id="corTopo" value="#17251f"></div>
+      <div><label for="corDestaque">Botões e destaques</label><input type="color" id="corDestaque" value="#245b43"></div>
+      <div><label for="corLinhas">Bordas e divisórias</label><input type="color" id="corLinhas" value="#e3e9e4"></div>
+    </div>
+    <div class="actions">
+      <button class="primary" type="button" onclick="aplicarCores()">Aplicar cores</button>
+      <button class="ghost" type="button" onclick="restaurarCores()">Restaurar padrão</button>
+    </div>
+    <p id="corStatus" class="small">Você pode trocar as cores sempre que quiser.</p>
+  </div>
+</section>
+
+<div class="footer">Meu Financeiro · Sincronização Multi-Dispositivo · Seus dados permanecem protegidos pelo seu Usuário e PIN.</div>
+</div>
+
+<script>
+const $ = function(id) { return document.getElementById(id); };
+const br = function(n) { return Number(n || 0).toLocaleString('pt-BR', { style: 'currency', currency: 'BRL' }); };
+const round2 = function(n) { return Math.round((Number(n) || 0) * 100) / 100; };
+
+const load = function(k, d) {
+  if (d === undefined) d = [];
+  try {
+    var item = localStorage.getItem('mf_' + k);
+    if (item === null) item = localStorage.getItem('mf\\_' + k);
+    return item ? JSON.parse(item) : d;
+  } catch (e) {
+    return d;
+  }
+};
+const save = function(k, v) {
+  localStorage.setItem('mf_' + k, JSON.stringify(v));
+  agendarPushFirebase();
+};
+
+const CORES_PADRAO = { bg: '#f4f6f3', card: '#ffffff', ink: '#17251f', header: '#17251f', green: '#245b43', line: '#e3e9e4' };
+
+function aplicarTema(cores) {
+  var c = Object.assign({}, CORES_PADRAO, cores || {});
+  var root = document.documentElement;
+  Object.keys(c).forEach(function(k) { root.style.setProperty('--' + k, c[k]); });
+  var meta = document.querySelector('meta[name="theme-color"]');
+  if (meta) meta.content = c.header;
+  var ids = ['corFundo', 'corCartoes', 'corTexto', 'corTopo', 'corDestaque', 'corLinhas'];
+  var vals = [c.bg, c.card, c.ink, c.header, c.green, c.line];
+  ids.forEach(function(id, i) {
+    var el = $(id);
+    if (el) el.value = vals[i];
+  });
+}
+
+function aplicarCores() {
+  var c = {
+    bg: $('corFundo').value,
+    card: $('corCartoes').value,
+    ink: $('corTexto').value,
+    header: $('corTopo').value,
+    green: $('corDestaque').value,
+    line: $('corLinhas').value
+  };
+  localStorage.setItem('mf_cores', JSON.stringify(c));
+  aplicarTema(c);
+  $('corStatus').textContent = 'Cores aplicadas e salvas neste navegador!';
+}
+
+function restaurarCores() {
+  localStorage.removeItem('mf_cores');
+  aplicarTema(CORES_PADRAO);
+  $('corStatus').textContent = 'Cores originais restauradas.';
+}
+
+let movs = load('movs'),
+    cartoes = load('cartoes'),
+    compras = load('compras'),
+    acordos = load('acordos'),
+    dividas = load('dividas'),
+    fixas = load('fixas'),
+    servicos = load('servicos'),
+    usos = load('usos'),
+    metas = load('metas'),
+    url = localStorage.getItem('mf_url') || '';
+
+let cloudCfg = (function() {
+  try { return JSON.parse(localStorage.getItem('mf_cloud_cfg') || 'null') || { url: '', user: '', pin: '' }; }
+  catch (e) { return { url: '', user: '', pin: '' }; }
+})();
+let pushTimer = null;
+let lastSyncedHash = '';
+
+function normalizarUser(u) {
+  return String(u || '').trim().toLowerCase().replace(/[^a-z0-9_-]/g, '');
+}
+
+function getFirebaseEndpoint() {
+  var base = String(cloudCfg.url || '').trim().replace(/\/+$/, '');
+  var u = normalizarUser(cloudCfg.user);
+  var p = String(cloudCfg.pin || '').trim();
+  if (!base || !u || !p) return '';
+  var key = u + '_' + p.replace(/[^a-zA-Z0-9_-]/g, '');
+  return base + '/usuarios/' + encodeURIComponent(key) + '.json';
+}
+
+function coletarSnapshotCompleto() {
+  return {
+    movs: movs, cartoes: cartoes, compras: compras, acordos: acordos, dividas: dividas,
+    fixas: fixas, servicos: servicos, usos: usos, metas: metas,
+    benef: load('benef', []),
+    updatedAt: Date.now()
+  };
+}
+
+function aplicarSnapshotRemoto(snap) {
+  if (!snap || typeof snap !== 'object') return;
+  movs = Array.isArray(snap.movs) ? snap.movs : [];
+  cartoes = Array.isArray(snap.cartoes) ? snap.cartoes : [];
+  compras = Array.isArray(snap.compras) ? snap.compras : [];
+  acordos = Array.isArray(snap.acordos) ? snap.acordos : [];
+  dividas = Array.isArray(snap.dividas) ? snap.dividas : [];
+  fixas = Array.isArray(snap.fixas) ? snap.fixas : [];
+  servicos = Array.isArray(snap.servicos) ? snap.servicos : [];
+  usos = Array.isArray(snap.usos) ? snap.usos : [];
+  metas = Array.isArray(snap.metas) ? snap.metas : [];
+  var benef = Array.isArray(snap.benef) ? snap.benef : [];
+
+  localStorage.setItem('mf_movs', JSON.stringify(movs));
+  localStorage.setItem('mf_cartoes', JSON.stringify(cartoes));
+  localStorage.setItem('mf_compras', JSON.stringify(compras));
+  localStorage.setItem('mf_acordos', JSON.stringify(acordos));
+  localStorage.setItem('mf_dividas', JSON.stringify(dividas));
+  localStorage.setItem('mf_fixas', JSON.stringify(fixas));
+  localStorage.setItem('mf_servicos', JSON.stringify(servicos));
+  localStorage.setItem('mf_usos', JSON.stringify(usos));
+  localStorage.setItem('mf_metas', JSON.stringify(metas));
+  localStorage.setItem('mf_benef', JSON.stringify(benef));
+
+  lastSyncedHash = JSON.stringify({ movs: movs, cartoes: cartoes, compras: compras, acordos: acordos, dividas: dividas, fixas: fixas, servicos: servicos, usos: usos, metas: metas, benef: benef });
+  render();
+}
+
+function atualizarBadgeCloud(textoExtra) {
+  if (!textoExtra) textoExtra = '';
+  var ep = getFirebaseEndpoint();
+  var dot = $('cloudDot');
+  var badge = $('cloudBadgeText');
+  var resumoCfg = $('cloudResumoConfig');
+  var aviso = $('inicioAvisoSync');
+
+  if (ep) {
+    if (dot) dot.classList.add('online');
+    if (badge) badge.textContent = '@' + normalizarUser(cloudCfg.user) + (textoExtra ? ' · ' + textoExtra : '');
+    if (resumoCfg) resumoCfg.textContent = 'Conectado como @' + normalizarUser(cloudCfg.user) + ' · Sincronização automática ativa.';
+    if (aviso) aviso.innerHTML = 'Sincronizado na nuvem como <b>@' + esc(normalizarUser(cloudCfg.user)) + '</b>. Tudo que você lançar aqui aparece automaticamente nos seus outros dispositivos.';
+  } else {
+    if (dot) dot.classList.remove('online');
+    if (badge) badge.textContent = 'Conectar Usuário';
+    if (resumoCfg) resumoCfg.textContent = 'Ainda não conectado.';
+  }
+}
+
+function abrirModalCloud() {
+  $('fbUrl').value = cloudCfg.url || 'https://meu-financeiro2026-default-rtdb.firebaseio.com';
+  $('fbUser').value = cloudCfg.user || '';
+  $('fbPin').value = cloudCfg.pin || '';
+  $('modalCloud').classList.remove('hidden');
+}
+
+function fecharModalCloud() {
+  $('modalCloud').classList.add('hidden');
+}
+
+function agendarPushFirebase() {
+  if (!getFirebaseEndpoint()) return;
+  clearTimeout(pushTimer);
+  atualizarBadgeCloud('salvando...');
+  pushTimer = setTimeout(function() { enviarParaFirebase(true); }, 600);
+}
+
+async function enviarParaFirebase(silencioso) {
+  var ep = getFirebaseEndpoint();
+  if (!ep) return;
+  try {
+    var snap = coletarSnapshotCompleto();
+    var hashAtual = JSON.stringify({
+      movs: snap.movs, cartoes: snap.cartoes, compras: snap.compras,
+      acordos: snap.acordos, dividas: snap.dividas, fixas: snap.fixas,
+      servicos: snap.servicos, usos: snap.usos, metas: snap.metas, benef: snap.benef
+    });
+    lastSyncedHash = hashAtual;
+    var res = await fetch(ep, {
+      method: 'PUT',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify(snap)
+    });
+    if (!res.ok) throw new Error('Erro HTTP ' + res.status);
+    atualizarBadgeCloud('online');
+    if ($('fbStatus')) $('fbStatus').textContent = 'Sincronizado com sucesso às ' + new Date().toLocaleTimeString('pt-BR') + '.';
+  } catch (e) {
+    atualizarBadgeCloud('erro');
+    if ($('fbStatus')) $('fbStatus').textContent = 'Falha ao enviar: ' + e.message;
+    if (!silencioso) alert('Não foi possível salvar na nuvem: ' + e.message);
+  }
+}
+
+async function puxarDoFirebase(silencioso) {
+  var ep = getFirebaseEndpoint();
+  if (!ep) {
+    if (!silencioso) alert('Preencha a URL do Firebase, o Usuário e o PIN primeiro.');
+    return false;
+  }
+  try {
+    var res = await fetch(ep + '?t=' + Date.now());
+    if (!res.ok) throw new Error('Erro HTTP ' + res.status + ' (confira a URL e as regras do Firebase)');
+    var data = await res.json();
+    var temDadosLocais = (movs.length + cartoes.length + compras.length + acordos.length + dividas.length + fixas.length + servicos.length + usos.length + metas.length + load('benef', []).length) > 0;
+
+    if (data && typeof data === 'object') {
+      var hashRemoto = JSON.stringify({
+        movs: data.movs || [], cartoes: data.cartoes || [], compras: data.compras || [],
+        acordos: data.acordos || [], dividas: data.dividas || [], fixas: data.fixas || [],
+        servicos: data.servicos || [], usos: data.usos || [], metas: data.metas || [], benef: data.benef || []
+      });
+      if (hashRemoto !== lastSyncedHash) {
+        aplicarSnapshotRemoto(data);
+      }
+      atualizarBadgeCloud('online');
+      if ($('fbStatus')) $('fbStatus').textContent = 'Dados atualizados às ' + new Date().toLocaleTimeString('pt-BR') + '.';
+      if (!silencioso) alert('Dados baixados e atualizados com sucesso!');
+      return true;
+    } else if (temDadosLocais) {
+      await enviarParaFirebase(true);
+      if ($('fbStatus')) $('fbStatus').textContent = 'Conta criada na nuvem e dados locais enviados!';
+      if (!silencioso) alert('Conta conectada! Seus dados atuais foram enviados para a nuvem.');
+      return true;
+    } else {
+      atualizarBadgeCloud('online');
+      if ($('fbStatus')) $('fbStatus').textContent = 'Conta conectada! Nenhum registro anterior encontrado na nuvem.';
+      if (!silencioso) alert('Conta conectada com sucesso!');
+      return true;
+    }
+  } catch (e) {
+    atualizarBadgeCloud('erro');
+    if ($('fbStatus')) $('fbStatus').textContent = 'Erro de conexão: ' + e.message;
+    if (!silencioso) alert('Erro ao conectar: ' + e.message);
+    return false;
+  }
+}
+
+async function conectarCloud() {
+  var uUrl = $('fbUrl').value.trim().replace(/\/+$/, '');
+  var uName = normalizarUser($('fbUser').value);
+  var uPin = $('fbPin').value.trim();
+
+  if (!uUrl.startsWith('https://')) {
+    return alert('Cole a URL completa do Firebase (começando com https://...).');
+  }
+  if (uName.length < 3) {
+    return alert('Escolha um nome de usuário com pelo menos 3 letras ou números.');
+  }
+  if (uPin.length < 4) {
+    return alert('Informe um PIN de pelo menos 4 dígitos.');
+  }
+
+  cloudCfg = { url: uUrl, user: uName, pin: uPin };
+  localStorage.setItem('mf_cloud_cfg', JSON.stringify(cloudCfg));
+  $('fbStatus').textContent = 'Conectando...';
+  var ok = await puxarDoFirebase(false);
+  if (ok) fecharModalCloud();
+}
+
+function desconectarCloud() {
+  if (!confirm('Desconectar este aparelho da nuvem? Os dados permanecem salvos localmente neste navegador.')) return;
+  cloudCfg = { url: '', user: '', pin: '' };
+  localStorage.removeItem('mf_cloud_cfg');
+  atualizarBadgeCloud();
+  $('fbStatus').textContent = 'Desconectado da nuvem.';
+}
+
+window.addEventListener('focus', function() { if (getFirebaseEndpoint()) puxarDoFirebase(true); });
+document.addEventListener('visibilitychange', function() {
+  if (!document.hidden && getFirebaseEndpoint()) puxarDoFirebase(true);
+});
+setInterval(function() {
+  if (!document.hidden && getFirebaseEndpoint()) puxarDoFirebase(true);
+}, 15000);
+
+const hojeISO = new Date().toISOString().slice(0, 10);
+
+function bindUI() {
+  if ($('btnAbrirCloud')) $('btnAbrirCloud').addEventListener('click', abrirModalCloud);
+  if ($('btnFecharCloud')) $('btnFecharCloud').addEventListener('click', fecharModalCloud);
+  if ($('modalCloud')) $('modalCloud').addEventListener('click', function(ev) {
+    if (ev.target === $('modalCloud')) fecharModalCloud();
+  });
+
+  document.querySelectorAll('nav button').forEach(function(b) {
+    b.addEventListener('click', function() {
+      document.querySelectorAll('nav button').forEach(function(x) {
+        x.classList.toggle('active', x === b);
+      });
+      document.querySelectorAll('section').forEach(function(s) {
+        s.classList.toggle('hidden', s.id !== b.dataset.tab);
+      });
+    });
+  });
+
+  if ($('usoData')) $('usoData').value = hojeISO;
+  if ($('valeDataCredito')) $('valeDataCredito').value = hojeISO;
+  if ($('valeDataGasto')) $('valeDataGasto').value = hojeISO;
+  if ($('data')) $('data').value = hojeISO;
+  if ($('compraData')) $('compraData').value = hojeISO;
+  if ($('compraMes')) $('compraMes').value = hojeISO.slice(0, 7);
+  if ($('devedorMes')) $('devedorMes').value = hojeISO.slice(0, 7);
+  if ($('fixMesRef')) $('fixMesRef').value = hojeISO.slice(0, 7);
+  if ($('metaInicio')) $('metaInicio').value = hojeISO;
+  if ($('acDataNeg')) $('acDataNeg').value = hojeISO;
+  if ($('acPrimeiraCobranca')) $('acPrimeiraCobranca').value = hojeISO;
+  if ($('compraVenc')) $('compraVenc').value = hojeISO;
+  if ($('divVenc')) $('divVenc').value = hojeISO;
+  if ($('divDataLivre')) $('divDataLivre').value = hojeISO;
+  if ($('scriptUrl')) $('scriptUrl').value = url;
+
+  atualizarPreviewMeta();
+  atualizarPreviewAcordo();
+  toggleCamposParcelaDivida();
+}
+
+function addMov() {
+  var v = Number($('valor').value);
+  if (!$('descricao').value.trim() || v <= 0 || !Number.isFinite(v)) {
+    alert('Informe descrição e valor válido.');
+    return;
+  }
+  var x = {
+    id: Date.now(),
+    tipo: $('tipo').value,
+    data: $('data').value,
+    descricao: $('descricao').value.trim(),
+    valor: v,
+    categoria: $('categoria').value,
+    forma: $('forma').value,
+    obs: $('obs').value
+  };
+  movs.unshift(x);
+  save('movs', movs);
+  $('descricao').value = '';
+  $('valor').value = '';
+  $('obs').value = '';
+  render();
+  if (url) syncAll(true);
+  alert('Movimentação registrada!');
+}
+
+function del(k, id) {
+  if (!confirm('Excluir este registro?')) return;
+  var a = load(k).filter(function(x) { return x.id !== id; });
+  save(k, a);
+  if (k === 'movs') movs = a;
+  if (k === 'cartoes') cartoes = a;
+  if (k === 'compras') compras = a;
+  if (k === 'acordos') acordos = a;
+  if (k === 'dividas') dividas = a;
+  if (k === 'fixas') {
+    fixas = a;
+    if ($('fixEditId') && String($('fixEditId').value) === String(id)) cancelarEdicaoFixa();
+  }
+  if (k === 'servicos') servicos = a;
+  if (k === 'usos') usos = a;
+  if (k === 'metas') metas = a;
+  if (k === 'benef') save('benef', a);
+  render();
+}
+
+function calcularTerminoAcordo(primeiraDataStr, numParcelas) {
+  if (!primeiraDataStr) return '';
+  var n = Math.max(1, Math.floor(Number(numParcelas) || 1));
+  var base = new Date(primeiraDataStr + 'T12:00:00');
+  if (isNaN(base.getTime())) return '';
+  base.setMonth(base.getMonth() + (n - 1));
+  return base.toISOString().slice(0, 10);
+}
+
+function atualizarPreviewAcordo(parcelaManual) {
+  var orig = Math.max(0, Number($('acValorOriginal') ? $('acValorOriginal').value : 0));
+  var desc = Math.max(0, Number($('acDesconto') ? $('acDesconto').value : 0));
+  var neg = round2(Math.max(0, orig - desc));
+  if ($('acValorNegociado')) $('acValorNegociado').value = neg.toFixed(2);
+
+  var entrada = Math.max(0, Number($('acEntrada') ? $('acEntrada').value : 0));
+  var n = Math.max(1, Math.floor(Number($('acNumParcelas') ? $('acNumParcelas').value : 1)));
+  var pagasIni = Math.min(n, Math.max(0, Math.floor(Number($('acParcelasPagasIni') ? $('acParcelasPagasIni').value : 0))));
+
+  var valorParcela;
+  if (parcelaManual) {
+    valorParcela = Math.max(0, Number($('acValorParcela') ? $('acValorParcela').value : 0));
+  } else {
+    var baseParcelar = Math.max(0, neg - entrada);
+    valorParcela = n > 0 ? round2(baseParcelar / n) : 0;
+    if ($('acValorParcela')) $('acValorParcela').value = valorParcela.toFixed(2);
+  }
+
+  var primeira = $('acPrimeiraCobranca') ? $('acPrimeiraCobranca').value : '';
+  var termino = calcularTerminoAcordo(primeira, n);
+  if ($('acTermino')) $('acTermino').value = termino;
+
+  var totalParcelas = round2(valorParcela * n);
+  var totalCompromisso = round2(entrada + totalParcelas);
+  var totalPagoInicial = round2(entrada + (valorParcela * pagasIni));
+  var saldoRestante = round2(Math.max(0, totalCompromisso - totalPagoInicial));
+
+  if ($('acStatus') && $('acStatus').value === 'Quitada') {
+    saldoRestante = 0;
+    if ($('acQuitadaEm') && !$('acQuitadaEm').value) {
+      $('acQuitadaEm').value = hojeISO;
+    }
+  }
+
+  if ($('acPreview')) {
+    $('acPreview').innerHTML =
+      'Valor negociado: <b>' + br(neg) + '</b> · Parcela: <b>' + br(valorParcela) + '</b> (' + (n - pagasIni) + ' restante(s)) · ' +
+      'Já pago: <b>' + br(totalPagoInicial) + '</b> · Saldo restante: <b class="red">' + br(saldoRestante) + '</b>';
+  }
+}
+
+function addAcordo() {
+  var descricao = $('acDescricao').value.trim();
+  var tipo = $('acTipo').value;
+  var dataNegociacao = $('acDataNeg').value;
+  var valorOriginal = round2(Math.max(0, Number($('acValorOriginal').value || 0)));
+  var desconto = round2(Math.max(0, Number($('acDesconto').value || 0)));
+  var valorNegociado = round2(Math.max(0, valorOriginal - desconto));
+  var entrada = round2(Math.max(0, Number($('acEntrada').value || 0)));
+  var numParcelas = Math.max(1, Math.floor(Number($('acNumParcelas').value || 1)));
+  var valorParcela = round2(Math.max(0, Number($('acValorParcela').value || 0)));
+  var primeiraCobranca = $('acPrimeiraCobranca').value;
+  var termino = calcularTerminoAcordo(primeiraCobranca, numParcelas);
+  var pagasIni = Math.min(numParcelas, Math.max(0, Math.floor(Number($('acParcelasPagasIni').value || 0))));
+  var statusInput = $('acStatus').value;
+  var quitadaEm = $('acQuitadaEm').value || '';
+
+  if (!descricao || valorOriginal <= 0 || !primeiraCobranca) {
+    return alert('Preencha a descrição, o valor original e a data da primeira cobrança.');
+  }
+
+  var base = new Date(primeiraCobranca + 'T12:00:00');
+  var parcelas = [];
+  for (var i = 0; i < numParcelas; i++) {
+    var d = new Date(base);
+    d.setMonth(d.getMonth() + i);
+    var vencStr = d.toISOString().slice(0, 10);
+    var paga = (statusInput === 'Quitada') || (i < pagasIni);
+    parcelas.push({
+      numero: i + 1,
+      vencimento: vencStr,
+      valor: valorParcela,
+      juros: 0,
+      pago: paga,
+      dataPagamento: paga ? (quitadaEm || dataNegociacao || hojeISO) : ''
+    });
+  }
+
+  var novoAcordo = {
+    id: Date.now(),
+    descricao: descricao,
+    tipo: tipo,
+    dataNegociacao: dataNegociacao,
+    valorOriginal: valorOriginal,
+    desconto: desconto,
+    valorNegociado: valorNegociado,
+    entrada: entrada,
+    numParcelas: numParcelas,
+    valorParcela: valorParcela,
+    primeiraCobranca: primeiraCobranca,
+    termino: termino,
+    status: statusInput,
+    quitadaEm: statusInput === 'Quitada' ? (quitadaEm || hojeISO) : '',
+    parcelas: parcelas
+  };
+
+  recalcularAcordo(novoAcordo);
+  acordos.unshift(novoAcordo);
+  save('acordos', acordos);
+
+  $('acDescricao').value = '';
+  $('acValorOriginal').value = '';
+  $('acDesconto').value = '0';
+  $('acEntrada').value = '0';
+  $('acNumParcelas').value = '1';
+  $('acValorParcela').value = '';
+  $('acParcelasPagasIni').value = '0';
+  $('acStatus').value = 'Em aberto';
+  $('acQuitadaEm').value = '';
+  atualizarPreviewAcordo();
+
+  render();
+  if (url) syncAll(true);
+  alert('Conta parcelada registrada com sucesso!');
+}
+
+function recalcularAcordo(ac) {
+  if (!Array.isArray(ac.parcelas)) ac.parcelas = [];
+  var numParcelas = ac.parcelas.length;
+  var parcelasPagas = ac.parcelas.filter(function(p) { return p.pago; }).length;
+  var parcelasRestantes = numParcelas - parcelasPagas;
+  var totalJuros = round2(ac.parcelas.reduce(function(s, p) { return s + Number(p.juros || 0); }, 0));
+  var valorPagoParcelas = round2(ac.parcelas.filter(function(p) { return p.pago; }).reduce(function(s, p) { return s + Number(p.valor || 0) + Number(p.juros || 0); }, 0));
+  var valorTotalPago = round2(Number(ac.entrada || 0) + valorPagoParcelas);
+  var saldoDivida = round2(ac.parcelas.filter(function(p) { return !p.pago; }).reduce(function(s, p) { return s + Number(p.valor || 0) + Number(p.juros || 0); }, 0));
+
+  ac.parcelasPagas = parcelasPagas;
+  ac.parcelasRestantes = parcelasRestantes;
+  ac.totalJuros = totalJuros;
+  ac.valorPago = valorPagoParcelas;
+  ac.valorTotalPago = valorTotalPago;
+  ac.saldoDivida = saldoDivida;
+
+  if (parcelasRestantes === 0 && numParcelas > 0) {
+    ac.status = 'Quitada';
+    if (!ac.quitadaEm) {
+      var datasPag = ac.parcelas.map(function(p) { return p.dataPagamento; }).filter(Boolean).sort();
+      ac.quitadaEm = datasPag[datasPag.length - 1] || hojeISO;
+    }
+  } else if (ac.status === 'Quitada' && parcelasRestantes > 0) {
+    ac.status = 'Em aberto';
+    ac.quitadaEm = '';
+  }
+}
+
+function alterarJurosParcelaAcordo(acordoId, numParcela, valorJurosStr) {
+  var ac = acordos.find(function(x) { return x.id === acordoId; });
+  if (!ac || !Array.isArray(ac.parcelas)) return;
+  var p = ac.parcelas.find(function(z) { return z.numero === numParcela; });
+  if (!p) return;
+  p.juros = round2(Math.max(0, Number(valorJurosStr) || 0));
+  recalcularAcordo(ac);
+  save('acordos', acordos);
+  render();
+  if (url) syncAll(true);
+}
+
+function toggleParcelaAcordo(acordoId, numParcela, checked) {
+  var ac = acordos.find(function(x) { return x.id === acordoId; });
+  if (!ac) return;
+  var p = ac.parcelas.find(function(z) { return z.numero === numParcela; });
+  if (!p) return;
+  p.pago = checked;
+  p.dataPagamento = checked ? hojeISO : '';
+  recalcularAcordo(ac);
+  save('acordos', acordos);
+  render();
+  if (url) syncAll(true);
+}
+
+function addCartao() {
+  var nome = $('cartaoNome').value.trim(), lim = +$('limite').value;
+  if (!nome) return alert('Informe o nome do cartão.');
+  var x = {
+    id: Date.now(),
+    nome: nome,
+    banco: $('cartaoBanco').value.trim(),
+    limite: lim || 0,
+    fechamento: $('fechamento').value,
+    venc: $('venc').value
+  };
+  cartoes.push(x);
+  save('cartoes', cartoes);
+  $('cartaoNome').value = '';
+  $('cartaoBanco').value = '';
+  $('limite').value = '';
+  $('fechamento').value = '';
+  $('venc').value = '';
+  render();
+  alert('Cartão cadastrado!');
+}
+
+function addCompraCartao() {
+  var card = cartoes.find(function(c) { return String(c.id) === $('compraCartao').value; }),
+      valor = +$('compraValor').value,
+      n = Math.max(1, Math.floor(+$('compraN').value || 1)),
+      desc = $('compraDesc').value.trim(),
+      mes = $('compraMes').value,
+      due = $('compraVenc').value;
+  if (!card || !desc || valor <= 0 || !mes || !due) {
+    return alert('Preencha cartão, descrição, valor e dados da primeira fatura.');
+  }
+  var each = Math.round((valor / n) * 100) / 100,
+      rest = valor,
+      base = new Date(due + 'T12:00:00'),
+      ym = mes.split('-').map(Number);
+
+  for (var i = 0; i < n; i++) {
+    var amount = i === n - 1 ? Math.round(rest * 100) / 100 : each;
+    rest -= amount;
+    var d = new Date(base);
+    d.setMonth(d.getMonth() + i);
+    var mdate = new Date(ym[0], ym[1] - 1 + i, 1);
+    compras.push({
+      id: Date.now() + i,
+      cardId: card.id,
+      cartao: card.nome,
+      descricao: desc,
+      data: $('compraData').value,
+      categoria: $('compraCategoria').value,
+      valorTotal: valor,
+      n: n,
+      parcela: i + 1,
+      valorParcela: amount,
+      mes: mdate.getFullYear() + '-' + String(mdate.getMonth() + 1).padStart(2, '0'),
+      vencimento: d.toISOString().slice(0, 10),
+      pago: false
+    });
+  }
+  save('compras', compras);
+  ['compraDesc', 'compraValor'].forEach(function(id) { $(id).value = ''; });
+  $('compraN').value = 1;
+  render();
+  alert('Compra e parcelas registradas no cartão ' + card.nome + '!');
+}
+
+function toggleCamposParcelaDivida() {
+  var temParc = $('divTemParcela') && $('divTemParcela').value === 'sim';
+  if ($('divBlocoParcelas')) $('divBlocoParcelas').style.display = temParc ? 'grid' : 'none';
+  if ($('divBlocoDataLivre')) $('divBlocoDataLivre').style.display = temParc ? 'none' : 'block';
+}
+
+function resumoItemDivida(d) {
+  var temParc = d.temParcela !== false && Array.isArray(d.parcelas) && d.parcelas.length > 0;
+  if (temParc) {
+    var totalParc = round2(d.parcelas.reduce(function(s, p) { return s + Number(p.valor || 0); }, 0));
+    var valorTotal = round2(Number(d.valor || 0) > 0 ? Number(d.valor) : totalParc);
+    var pago = round2(d.parcelas.filter(function(p) { return p.pago; }).reduce(function(s, p) { return s + Number(p.valor || 0); }, 0));
+    var saldo = d.quitado ? 0 : round2(d.parcelas.filter(function(p) { return !p.pago; }).reduce(function(s, p) { return s + Number(p.valor || 0); }, 0));
+    return { temParc: true, valorTotal: valorTotal, pago: pago, saldo: saldo, quitado: Boolean(d.quitado || (d.parcelas.length > 0 && d.parcelas.every(function(p) { return p.pago; }))) };
+  } else {
+    var pags = Array.isArray(d.pagamentos) ? d.pagamentos : [];
+    var pagoLivre = round2(pags.reduce(function(s, p) { return s + Number(p.valor || 0); }, 0));
+    var valorTotalLivre = round2(Number(d.valor || 0));
+    var saldoLivre = 0;
+    if (!d.quitado) {
+      saldoLivre = valorTotalLivre > 0 ? round2(Math.max(0, valorTotalLivre - pagoLivre)) : 0;
+    }
+    var quitadoLivre = Boolean(d.quitado || (valorTotalLivre > 0 && pagoLivre >= valorTotalLivre));
+    return { temParc: false, valorTotal: valorTotalLivre, pago: pagoLivre, saldo: saldoLivre, quitado: quitadoLivre };
+  }
+}
+
+function addDivida() {
+  var nome = $('divNome').value.trim(),
+      pessoa = $('divPessoa').value.trim(),
+      temParcela = $('divTemParcela').value === 'sim',
+      valorRaw = $('divValor').value.trim(),
+      valor = valorRaw === '' ? 0 : round2(Math.max(0, Number(valorRaw) || 0)),
+      id = Date.now();
+
+  if (!nome || !pessoa) {
+    return alert('Preencha o nome da pessoa e a descrição.');
+  }
+
+  if (temParcela) {
+    var n = Math.max(1, Math.floor(+$('divParcelas').value || 1)),
+        venc = $('divVenc').value;
+    if (!venc) return alert('Informe a data do primeiro vencimento.');
+
+    var each = valor > 0 ? round2(valor / n) : 0,
+        rest = valor,
+        base = new Date(venc + 'T12:00:00'),
+        parcelas = [];
+
+    for (var i = 0; i < n; i++) {
+      var amount = valor > 0 ? (i === n - 1 ? round2(rest) : each) : 0;
+      rest -= amount;
+      var d = new Date(base);
+      d.setMonth(d.getMonth() + i);
+      parcelas.push({
+        numero: i + 1,
+        valor: amount,
+        vencimento: d.toISOString().slice(0, 10),
+        pago: false
+      });
+    }
+
+    dividas.unshift({
+      id: id,
+      direcao: $('divDirecao').value,
+      tipo: $('divTipo').value,
+      pessoa: pessoa,
+      nome: nome,
+      temParcela: true,
+      valorFixoInicial: valor > 0,
+      valor: valor,
+      parcelas: parcelas,
+      pagamentos: [],
+      quitado: false,
+      obs: $('divObs').value.trim()
+    });
+  } else {
+    var dataRegistro = $('divDataLivre').value || hojeISO;
+    dividas.unshift({
+      id: id,
+      direcao: $('divDirecao').value,
+      tipo: $('divTipo').value,
+      pessoa: pessoa,
+      nome: nome,
+      temParcela: false,
+      dataRegistro: dataRegistro,
+      valor: valor,
+      parcelas: [],
+      pagamentos: [],
+      quitado: false,
+      obs: $('divObs').value.trim()
+    });
+  }
+
+  save('dividas', dividas);
+  ['divNome', 'divPessoa', 'divValor', 'divObs'].forEach(function(k) { $(k).value = ''; });
+  $('divParcelas').value = 1;
+  render();
+  if (url) syncAll(true);
+  alert('Registro salvo!');
+}
+
+function marcarParcelaDivida(id, num, checked) {
+  var x = dividas.find(function(d) { return d.id === id; });
+  if (!x || !Array.isArray(x.parcelas)) return;
+  var p = x.parcelas.find(function(z) { return z.numero === num; });
+  if (!p) return;
+  p.pago = checked;
+  p.dataPagamento = checked ? hojeISO : '';
+  save('dividas', dividas);
+  render();
+  if (url) syncAll(true);
+}
+
+function alterarValorParcelaDivida(id, num, novoValorStr) {
+  var x = dividas.find(function(d) { return d.id === id; });
+  if (!x || !Array.isArray(x.parcelas)) return;
+  var p = x.parcelas.find(function(z) { return z.numero === num; });
+  if (!p) return;
+  var novoVal = round2(Math.max(0, Number(novoValorStr) || 0));
+  p.valor = novoVal;
+
+  if (x.valorFixoInicial && Number(x.valor || 0) > 0) {
+    var jaDefinido = 0;
+    var abertas = [];
+    x.parcelas.forEach(function(item) {
+      if (item.pago || item.numero === num) {
+        jaDefinido += Number(item.valor || 0);
+      } else {
+        abertas.push(item);
+      }
+    });
+    if (abertas.length > 0) {
+      var restante = round2(Math.max(0, x.valor - jaDefinido));
+      var each = round2(restante / abertas.length);
+      var rem = restante;
+      abertas.forEach(function(item, idx) {
+        var amt = idx === abertas.length - 1 ? round2(rem) : each;
+        rem -= amt;
+        item.valor = amt;
+      });
+    }
+  } else {
+    x.valor = round2(x.parcelas.reduce(function(s, item) { return s + Number(item.valor || 0); }, 0));
+  }
+
+  save('dividas', dividas);
+  render();
+  if (url) syncAll(true);
+}
+
+function alterarValorTotalDividaLivre(id, novoTotalStr) {
+  var x = dividas.find(function(d) { return d.id === id; });
+  if (!x) return;
+  x.valor = round2(Math.max(0, Number(novoTotalStr) || 0));
+  save('dividas', dividas);
+  render();
+  if (url) syncAll(true);
+}
+
+function adicionarAbatimentoDivida(id) {
+  var x = dividas.find(function(d) { return d.id === id; });
+  if (!x) return;
+  var dataEl = $('divPagData_' + id),
+      valEl = $('divPagVal_' + id),
+      obsEl = $('divPagObs_' + id);
+  var data = dataEl ? dataEl.value : hojeISO;
+  var valor = round2(Number(valEl ? valEl.value : 0));
+  var obs = (obsEl ? obsEl.value : '').trim();
+
+  if (valor <= 0 || !Number.isFinite(valor)) {
+    return alert('Informe um valor válido para anotar.');
+  }
+  if (!Array.isArray(x.pagamentos)) x.pagamentos = [];
+  x.pagamentos.unshift({
+    id: Date.now(),
+    data: data,
+    valor: valor,
+    obs: obs
+  });
+  if (Number(x.valor || 0) > 0) {
+    var totalPago = round2(x.pagamentos.reduce(function(s, p) { return s + Number(p.valor || 0); }, 0));
+    if (totalPago >= x.valor) x.quitado = true;
+  }
+  save('dividas', dividas);
+  render();
+  if (url) syncAll(true);
+}
+
+function removerAbatimentoDivida(divId, pagId) {
+  var x = dividas.find(function(d) { return d.id === divId; });
+  if (!x || !Array.isArray(x.pagamentos)) return;
+  x.pagamentos = x.pagamentos.filter(function(p) { return p.id !== pagId; });
+  if (Number(x.valor || 0) > 0) {
+    var totalPago = round2(x.pagamentos.reduce(function(s, p) { return s + Number(p.valor || 0); }, 0));
+    if (totalPago < x.valor) x.quitado = false;
+  }
+  save('dividas', dividas);
+  render();
+  if (url) syncAll(true);
+}
+
+function toggleQuitadoDivida(id, checked) {
+  var x = dividas.find(function(d) { return d.id === id; });
+  if (!x) return;
+  x.quitado = checked;
+  save('dividas', dividas);
+  render();
+  if (url) syncAll(true);
+}
+
+function marcarCompra(id, checked) {
+  var x = compras.find(function(d) { return d.id === id; });
+  if (!x) return;
+  x.pago = checked;
+  save('compras', compras);
+  render();
+}
+
+function getPagamentoFixaMes(fixa, mesRef) {
+  if (!fixa.pagamentos || typeof fixa.pagamentos !== 'object') {
+    fixa.pagamentos = {};
+  }
+  return fixa.pagamentos[mesRef] || null;
+}
+
+function calcularValorFinalFixa(fixa, pag) {
+  var base = round2(Number(fixa.valor || 0));
+  if (!pag) return base;
+  var juros = round2(Math.max(0, Number(pag.juros || 0)));
+  var desconto = round2(Math.max(0, Number(pag.desconto || 0)));
+  return round2(Math.max(0, base + juros - desconto));
+}
+
+function addFixa() {
+  var nome = $('fixNome').value.trim(),
+      valor = round2(Number($('fixValor').value || 0)),
+      venc = $('fixVenc').value.trim(),
+      editId = $('fixEditId').value;
+
+  if (!nome || valor <= 0) return alert('Preencha o nome e o valor mensal da conta.');
+
+  if (editId) {
+    var item = fixas.find(function(f) { return String(f.id) === String(editId); });
+    if (item) {
+      item.nome = nome;
+      item.valor = valor;
+      item.venc = venc;
+    }
+    save('fixas', fixas);
+    cancelarEdicaoFixa();
+    render();
+    if (url) syncAll(true);
+    alert('Conta fixa atualizada!');
+  } else {
+    fixas.push({ id: Date.now(), nome: nome, valor: valor, venc: venc, pagamentos: {} });
+    save('fixas', fixas);
+    $('fixNome').value = '';
+    $('fixValor').value = '';
+    $('fixVenc').value = '';
+    render();
+    if (url) syncAll(true);
+    alert('Conta fixa cadastrada!');
+  }
+}
+
+function editarFixa(id) {
+  var item = fixas.find(function(f) { return f.id === id; });
+  if (!item) return;
+  $('fixEditId').value = item.id;
+  $('fixNome').value = item.nome || '';
+  $('fixValor').value = Number(item.valor || 0).toFixed(2);
+  $('fixVenc').value = item.venc || '';
+  $('fixFormTitulo').textContent = 'Editar conta fixa';
+  $('fixBtnSalvar').textContent = 'Salvar alterações';
+  $('fixBtnCancelar').classList.remove('hidden');
+  $('fixNome').focus();
+}
+
+function cancelarEdicaoFixa() {
+  $('fixEditId').value = '';
+  $('fixNome').value = '';
+  $('fixValor').value = '';
+  $('fixVenc').value = '';
+  $('fixFormTitulo').textContent = 'Adicionar conta fixa';
+  $('fixBtnSalvar').textContent = 'Salvar conta';
+  $('fixBtnCancelar').classList.add('hidden');
+}
+
+function togglePagoFixaMes(id, mesRef, checked) {
+  var item = fixas.find(function(f) { return f.id === id; });
+  if (!item) return;
+  if (!item.pagamentos || typeof item.pagamentos !== 'object') item.pagamentos = {};
+  var atual = item.pagamentos[mesRef] || { pago: false, dataPagamento: '', juros: 0, desconto: 0 };
+  atual.pago = checked;
+  if (checked && !atual.dataPagamento) {
+    atual.dataPagamento = hojeISO;
+  }
+  item.pagamentos[mesRef] = atual;
+  save('fixas', fixas);
+  render();
+  if (url) syncAll(true);
+}
+
+function atualizarDetalheFixaMes(id, mesRef, campo, valor) {
+  var item = fixas.find(function(f) { return f.id === id; });
+  if (!item) return;
+  if (!item.pagamentos || typeof item.pagamentos !== 'object') item.pagamentos = {};
+  var atual = item.pagamentos[mesRef] || { pago: false, dataPagamento: '', juros: 0, desconto: 0 };
+
+  if (campo === 'dataPagamento') {
+    atual.dataPagamento = valor;
+    if (valor && !atual.pago) atual.pago = true;
+  } else if (campo === 'juros') {
+    atual.juros = round2(Math.max(0, Number(valor) || 0));
+  } else if (campo === 'desconto') {
+    atual.desconto = round2(Math.max(0, Number(valor) || 0));
+  }
+
+  item.pagamentos[mesRef] = atual;
+  save('fixas', fixas);
+  render();
+  if (url) syncAll(true);
+}
+
+function addServico() {
+  var nome = $('servNome').value.trim(), valor = +$('servValor').value;
+  if (!nome || valor <= 0) return alert('Informe o nome do serviço e o valor unitário.');
+  servicos.push({ id: Date.now(), nome: nome, valor: valor, obs: $('servObs').value.trim() });
+  save('servicos', servicos);
+  $('servNome').value = '';
+  $('servValor').value = '';
+  $('servObs').value = '';
+  render();
+  alert('Serviço cadastrado!');
+}
+
+function addUsoServico() {
+  var srv = servicos.find(function(x) { return String(x.id) === $('usoServico').value; }),
+      data = $('usoData').value,
+      qtd = Math.max(1, Math.floor(+$('usoQtd').value || 1));
+  if (!srv || !data) return alert('Selecione um serviço e informe a data.');
+  usos.unshift({
+    id: Date.now(),
+    servicoId: srv.id,
+    nome: srv.nome,
+    valorUnitario: srv.valor,
+    quantidade: qtd,
+    total: Math.round(srv.valor * qtd * 100) / 100,
+    data: data,
+    status: $('usoStatus').value,
+    pago: $('usoPago').value === 'sim'
+  });
+  save('usos', usos);
+  $('usoQtd').value = 1;
+  render();
+  alert('Utilização registrada!');
+}
+
+function atualizarUso(id, campo, valor) {
+  var x = usos.find(function(u) { return u.id === id; });
+  if (!x) return;
+  x[campo] = valor;
+  save('usos', usos);
+  render();
+}
+
+function calcularDataConclusaoMeta(dataInicioStr, numParcelas) {
+  if (!dataInicioStr) return '';
+  var n = Math.max(1, Math.floor(Number(numParcelas) || 1));
+  var base = new Date(dataInicioStr + 'T12:00:00');
+  if (isNaN(base.getTime())) return '';
+  base.setMonth(base.getMonth() + (n - 1));
+  return base.toISOString().slice(0, 10);
+}
+
+function atualizarPreviewMeta() {
+  var valor = Number($('metaValor') ? $('metaValor').value : 0);
+  var n = Math.max(1, Math.floor(Number($('metaParcelas') ? $('metaParcelas').value : 1)));
+  var inicio = $('metaInicio') ? $('metaInicio').value : '';
+  var conclusao = calcularDataConclusaoMeta(inicio, n);
+  if ($('metaConclusao')) $('metaConclusao').value = conclusao;
+  var parcela = n > 0 ? (valor / n) : 0;
+  if ($('metaPreview')) {
+    $('metaPreview').innerHTML = 'Valor calculado por parcela (' + n + 'x): <b>' + br(parcela) + '</b>' + (conclusao ? ' · Previsão de conclusão: <b>' + conclusao + '</b>' : '');
+  }
+}
+
+function addMeta() {
+  var nome = $('metaNome').value.trim();
+  var valor = Number($('metaValor').value);
+  var n = Math.max(1, Math.floor(Number($('metaParcelas').value) || 1));
+  var inicio = $('metaInicio').value;
+  if (!nome || valor <= 0 || !inicio) {
+    return alert('Preencha o nome da meta, o valor desejado, a quantidade de parcelas e a data de início.');
+  }
+
+  var each = Math.round((valor / n) * 100) / 100;
+  var rest = valor;
+  var base = new Date(inicio + 'T12:00:00');
+  var parcelas = [];
+
+  for (var i = 0; i < n; i++) {
+    var amount = i === n - 1 ? Math.round(rest * 100) / 100 : each;
+    rest -= amount;
+    var d = new Date(base);
+    d.setMonth(d.getMonth() + i);
+    var dataPrev = d.toISOString().slice(0, 10);
+    parcelas.push({
+      numero: i + 1,
+      dataPrevista: dataPrev,
+      valorPrevisto: amount,
+      valorPago: amount,
+      pago: false
+    });
+  }
+
+  var conclusao = parcelas[parcelas.length - 1].dataPrevista;
+  metas.unshift({
+    id: Date.now(),
+    nome: nome,
+    valor: valor,
+    qtdParcelas: n,
+    dataInicio: inicio,
+    dataConclusao: conclusao,
+    parcelas: parcelas
+  });
+  save('metas', metas);
+  $('metaNome').value = '';
+  $('metaValor').value = '';
+  $('metaParcelas').value = 1;
+  atualizarPreviewMeta();
+  render();
+  if (url) syncAll(true);
+  alert('Meta criada com sucesso!');
+}
+
+function toggleParcelaMeta(metaId, numParcela, checked) {
+  var m = metas.find(function(x) { return x.id === metaId; });
+  if (!m || !Array.isArray(m.parcelas)) return;
+  var p = m.parcelas.find(function(z) { return z.numero === numParcela; });
+  if (!p) return;
+  p.pago = checked;
+  if (checked) {
+    p.dataRealizada = new Date().toISOString().slice(0, 10);
+  } else {
+    delete p.dataRealizada;
+  }
+  recalcularConclusaoMeta(m);
+  save('metas', metas);
+  render();
+  if (url) syncAll(true);
+}
+
+function alterarValorParcelaMeta(metaId, numParcela, novoValorStr) {
+  var m = metas.find(function(x) { return x.id === metaId; });
+  if (!m || !Array.isArray(m.parcelas)) return;
+  var p = m.parcelas.find(function(z) { return z.numero === numParcela; });
+  if (!p) return;
+  var novoVal = Math.max(0, Number(novoValorStr) || 0);
+  p.valorPago = novoVal;
+
+  var totalPagoOuAjustado = 0;
+  var naoPagas = [];
+  m.parcelas.forEach(function(item) {
+    var vItem = item.valorPago !== undefined ? item.valorPago : item.valorPrevisto;
+    if (item.pago || item.numero === numParcela) {
+      totalPagoOuAjustado += Number(vItem || 0);
+    } else {
+      naoPagas.push(item);
+    }
+  });
+
+  if (naoPagas.length > 0) {
+    var restante = Math.max(0, Math.round((m.valor - totalPagoOuAjustado) * 100) / 100);
+    var each = Math.round((restante / naoPagas.length) * 100) / 100;
+    var rem = restante;
+    naoPagas.forEach(function(item, idx) {
+      var amt = idx === naoPagas.length - 1 ? Math.round(rem * 100) / 100 : each;
+      rem -= amt;
+      item.valorPrevisto = amt;
+      item.valorPago = amt;
+    });
+  }
+
+  save('metas', metas);
+  render();
+  if (url) syncAll(true);
+}
+
+function recalcularConclusaoMeta(m) {
+  if (!Array.isArray(m.parcelas) || m.parcelas.length === 0) return;
+  var ultimaParcelaLista = m.parcelas[m.parcelas.length - 1];
+  var marcadas = m.parcelas.filter(function(p) { return p.pago; });
+  if (marcadas.length === m.parcelas.length) {
+    var ultMarcada = marcadas[marcadas.length - 1];
+    m.dataConclusao = ultMarcada.dataRealizada || ultMarcada.dataPrevista;
+  } else if (marcadas.length > 0) {
+    var ultMarcada2 = marcadas[marcadas.length - 1];
+    m.dataConclusao = ultimaParcelaLista.dataPrevista > (ultMarcada2.dataRealizada || '')
+      ? ultimaParcelaLista.dataPrevista
+      : (ultMarcada2.dataRealizada || ultimaParcelaLista.dataPrevista);
+  } else {
+    m.dataConclusao = ultimaParcelaLista.dataPrevista;
+  }
+}
+
+function creditarBeneficios() {
+  var data = $('valeDataCredito').value;
+  var valor = Number($('valeValorCredito').value);
+  var desc = $('valeDescCredito').value.trim() || 'Crédito no Vale';
+  if (!data || valor <= 0 || !Number.isFinite(valor)) {
+    return alert('Informe a data e um valor válido recebido no Vale.');
+  }
+  var a = load('benef', []);
+  a.unshift({
+    id: Date.now(),
+    data: data,
+    mes: data.slice(0, 7),
+    tipo: 'credito',
+    valor: valor,
+    descricao: desc
+  });
+  save('benef', a);
+  $('valeValorCredito').value = '';
+  $('valeDescCredito').value = '';
+  render();
+  if (url) syncAll(true);
+  alert('Ganho no Vale registrado!');
+}
+
+function gastarVale() {
+  var data = $('valeDataGasto').value;
+  var valor = Number($('valeValorGasto').value);
+  var desc = $('valeDescGasto').value.trim();
+  if (!data || !desc || valor <= 0 || !Number.isFinite(valor)) {
+    return alert('Informe a data, a descrição e o valor gasto no Vale.');
+  }
+  var a = load('benef', []);
+  a.unshift({
+    id: Date.now(),
+    data: data,
+    mes: data.slice(0, 7),
+    tipo: 'gasto',
+    valor: valor,
+    descricao: desc
+  });
+  save('benef', a);
+  $('valeValorGasto').value = '';
+  $('valeDescGasto').value = '';
+  render();
+  if (url) syncAll(true);
+  alert('Gasto no Vale registrado!');
+}
+
+function isFormaVale(forma) {
+  return ['Vale', 'Vale-alimentação (VA)', 'Vale-refeição (VR)'].indexOf(forma) !== -1;
+}
+
+function benefitBalances() {
+  var a = load('benef', []);
+  var mesAtual = new Date().toISOString().slice(0, 7);
+  var saldoTotal = 0;
+  var ganhoMes = 0;
+  var gastoMes = 0;
+  var porMes = {};
+  var itensHistorico = [];
+
+  var ensureMes = function(m) {
+    if (!m) return null;
+    if (!porMes[m]) porMes[m] = { ganho: 0, gasto: 0 };
+    return porMes[m];
+  };
+
+  for (var i = 0; i < a.length; i++) {
+    var x = a[i];
+    var val = x.valor !== undefined ? Number(x.valor || 0) : (Number(x.va || 0) + Number(x.vr || 0));
+    var dataRef = x.data || (x.mes ? x.mes + '-01' : '');
+    var mesRef = x.mes || (dataRef ? dataRef.slice(0, 7) : '');
+    var bucket = ensureMes(mesRef);
+
+    if (x.tipo === 'gasto') {
+      saldoTotal -= val;
+      if (mesRef === mesAtual) gastoMes += val;
+      if (bucket) bucket.gasto += val;
+      itensHistorico.push({
+        id: x.id,
+        origem: 'benef',
+        tipo: 'gasto',
+        data: dataRef || mesRef,
+        descricao: x.descricao || 'Gasto no Vale',
+        valor: val
+      });
+    } else {
+      saldoTotal += val;
+      if (mesRef === mesAtual) ganhoMes += val;
+      if (bucket) bucket.ganho += val;
+      itensHistorico.push({
+        id: x.id,
+        origem: 'benef',
+        tipo: 'credito',
+        data: dataRef || mesRef,
+        descricao: x.descricao || 'Crédito no Vale',
+        valor: val
+      });
+    }
+  }
+
+  for (var j = 0; j < movs.length; j++) {
+    var m = movs[j];
+    if (m.tipo === 'Despesa' && isFormaVale(m.forma)) {
+      var valM = Number(m.valor || 0);
+      var mesRefM = m.data ? m.data.slice(0, 7) : '';
+      var bucketM = ensureMes(mesRefM);
+      saldoTotal -= valM;
+      if (mesRefM === mesAtual) gastoMes += valM;
+      if (bucketM) bucketM.gasto += valM;
+      itensHistorico.push({
+        id: m.id,
+        origem: 'movs',
+        tipo: 'gasto',
+        data: m.data || '',
+        descricao: m.descricao + ' (via Lançamentos)',
+        valor: valM
+      });
+    }
+  }
+
+  itensHistorico.sort(function(x, y) { return String(y.data).localeCompare(String(x.data)); });
+  return { saldoTotal: saldoTotal, ganhoMes: ganhoMes, gastoMes: gastoMes, porMes: porMes, itensHistorico: itensHistorico };
+}
+
+function coletarContasMes(mesRef) {
+  var itens = [];
+
+  movs.forEach(function(x) {
+    if (x.tipo === 'Despesa' && x.data && x.data.slice(0, 7) === mesRef && !isFormaVale(x.forma)) {
+      itens.push({
+        origem: 'Lançamentos',
+        titulo: x.descricao,
+        sub: x.data + ' · ' + x.categoria + ' · ' + x.forma,
+        valor: Number(x.valor || 0),
+        pago: true
+      });
+    }
+  });
+
+  compras.forEach(function(c) {
+    var mesFatura = c.mes || (c.vencimento ? c.vencimento.slice(0, 7) : '');
+    if (mesFatura === mesRef) {
+      itens.push({
+        origem: 'Cartões',
+        titulo: c.cartao + ' · ' + c.descricao,
+        sub: 'Parcela ' + c.parcela + '/' + c.n + ' · vence ' + c.vencimento + ' · ' + c.categoria,
+        valor: Number(c.valorParcela || 0),
+        pago: Boolean(c.pago)
+      });
+    }
+  });
+
+  acordos.forEach(function(ac) {
+    if (Array.isArray(ac.parcelas)) {
+      ac.parcelas.forEach(function(p) {
+        if (p.vencimento && p.vencimento.slice(0, 7) === mesRef) {
+          var jurosParc = Number(p.juros || 0);
+          var totalParc = round2(Number(p.valor || 0) + jurosParc);
+          itens.push({
+            origem: 'Contas e parcelas',
+            titulo: ac.descricao,
+            sub: ac.tipo + ' · Parcela ' + p.numero + '/' + ac.parcelas.length + ' · vence ' + p.vencimento + (jurosParc > 0 ? ' · c/ juros ' + br(jurosParc) : ''),
+            valor: totalParc,
+            pago: Boolean(p.pago)
+          });
+        }
+      });
+    }
+  });
+
+  fixas.forEach(function(f) {
+    var pag = getPagamentoFixaMes(f, mesRef);
+    var pago = Boolean(pag && pag.pago);
+    var juros = Number(pag ? pag.juros : 0);
+    var desconto = Number(pag ? pag.desconto : 0);
+    var valorFinal = calcularValorFinalFixa(f, pag);
+    var detalhes = 'Conta mensal' + (f.venc ? ' · vence dia ' + f.venc : '');
+    if (pago && pag.dataPagamento) detalhes += ' · pago em ' + pag.dataPagamento;
+    if (juros > 0) detalhes += ' · juros +' + br(juros);
+    if (desconto > 0) detalhes += ' · desconto -' + br(desconto);
+    itens.push({
+      origem: 'Contas fixas',
+      titulo: f.nome,
+      sub: detalhes,
+      valor: valorFinal,
+      pago: pago
+    });
+  });
+
+  dividas.forEach(function(d) {
+    if (d.direcao !== 'pagar') return;
+    var info = resumoItemDivida(d);
+    if (info.temParc) {
+      d.parcelas.forEach(function(p) {
+        if (p.vencimento && p.vencimento.slice(0, 7) === mesRef) {
+          itens.push({
+            origem: 'Fiados e empréstimos',
+            titulo: d.pessoa + ' · ' + d.nome,
+            sub: d.tipo + ' · Parcela ' + p.numero + '/' + d.parcelas.length + ' · vence ' + p.vencimento,
+            valor: Number(p.valor || 0),
+            pago: Boolean(p.pago)
+          });
+        }
+      });
+    } else {
+      (d.pagamentos || []).forEach(function(pg) {
+        if (pg.data && pg.data.slice(0, 7) === mesRef) {
+          itens.push({
+            origem: 'Fiados e empréstimos',
+            titulo: d.pessoa + ' · ' + d.nome,
+            sub: d.tipo + ' · Pagamento avulso em ' + pg.data + (pg.obs ? ' (' + pg.obs + ')' : ''),
+            valor: Number(pg.valor || 0),
+            pago: true
+          });
+        }
+      });
+      var mesRegistro = d.dataRegistro ? d.dataRegistro.slice(0, 7) : hojeISO.slice(0, 7);
+      if (!info.quitado && info.saldo > 0 && mesRef === mesRegistro) {
+        itens.push({
+          origem: 'Fiados e empréstimos',
+          titulo: d.pessoa + ' · ' + d.nome,
+          sub: d.tipo + ' · Sem parcelas fixas (saldo em aberto)',
+          valor: info.saldo,
+          pago: false
+        });
+      }
+    }
+  });
+
+  usos.forEach(function(u) {
+    if (u.data && u.data.slice(0, 7) === mesRef) {
+      itens.push({
+        origem: 'Serviços utilizados',
+        titulo: u.nome,
+        sub: u.data + ' · ' + u.quantidade + ' × ' + br(u.valorUnitario) + ' · ' + (u.status === 'agendado' ? 'Agendado' : 'Utilizado'),
+        valor: Number(u.total || 0),
+        pago: Boolean(u.pago)
+      });
+    }
+  });
+
+  return itens;
+}
+
+function render() {
+  var month = new Date().toISOString().slice(0, 7),
+      m = movs.filter(function(x) { return x.data && x.data.slice(0, 7) === month; }),
+      inc = m.filter(function(x) { return x.tipo === 'Receita'; }).reduce(function(s, x) { return s + Number(x.valor || 0); }, 0),
+      itensGastosMesAtual = coletarContasMes(month),
+      out = itensGastosMesAtual.reduce(function(s, x) { return s + x.valor; }, 0);
+
+  $('receitas').textContent = br(inc);
+  $('despesas').textContent = br(out);
+  $('despesasDetalhe').textContent = itensGastosMesAtual.length + ' gasto(s)/conta(s) no mês (sem Vale)';
+  $('saldo').textContent = br(inc - out);
+  $('qtd').textContent = m.length;
+  $('resumo').textContent = m.length + ' movimentação(ões) e ' + itensGastosMesAtual.length + ' gasto(s) consolidado(s) neste mês.';
+  $('tudoGastoMes').innerHTML = itensGastosMesAtual.map(function(x) {
+    return '<div class="item"><span><b>' + esc(x.titulo) + '</b><div class="small">' + esc(x.origem) + ' · ' + esc(x.sub) + '</div></span><b class="red">− ' + br(x.valor) + '</b></div>';
+  }).join('') || 'Nenhum gasto registrado neste mês.';
+  $('recentes').innerHTML = movs.slice(0, 5).map(rowMov).join('') || 'Nenhum lançamento ainda.';
+  $('listaMov').innerHTML = movs.map(rowMov).join('') || 'Nenhum lançamento.';
+
+  var mesDev = $('devedorMes').value || month;
+  var itensDev = coletarContasMes(mesDev);
+  var totalDev = itensDev.reduce(function(s, x) { return s + x.valor; }, 0);
+  var pagoDev = itensDev.filter(function(x) { return x.pago; }).reduce(function(s, x) { return s + x.valor; }, 0);
+  var abertoDev = totalDev - pagoDev;
+
+  $('devTotalMes').textContent = br(totalDev);
+  $('devQtdMes').textContent = itensDev.length + ' conta(s) no mês (exceto refeição/vale)';
+  $('devAbertoMes').textContent = br(abertoDev);
+  $('devPagoMes').textContent = 'Já pago/lançado: ' + br(pagoDev);
+
+  var porOrigem = {};
+  itensDev.forEach(function(x) { porOrigem[x.origem] = (porOrigem[x.origem] || 0) + x.valor; });
+  $('devResumoTipos').innerHTML = Object.entries(porOrigem).sort(function(a, b) { return b[1] - a[1]; }).map(function(entry) {
+    return '<div class="item"><span><b>' + esc(entry[0]) + '</b></span><b class="red">' + br(entry[1]) + '</b></div>';
+  }).join('') || 'Nenhuma conta registrada para este mês.';
+
+  $('devListaContas').innerHTML = itensDev.map(function(x) {
+    return '<div class="item"><span><b>' + esc(x.titulo) + '</b><div class="small">' + esc(x.origem) + ' · ' + esc(x.sub) + ' · ' + (x.pago ? 'Pago/Efetivado' : 'Em aberto') + '</div></span><b class="red">' + br(x.valor) + '</b></div>';
+  }).join('') || 'Nenhuma conta encontrada neste mês.';
+
+  acordos.forEach(recalcularAcordo);
+  var totalDividasNeg = round2(acordos.reduce(function(s, a) { return s + Number(a.valorNegociado || 0); }, 0));
+  var totalRestanteDividas = round2(acordos.reduce(function(s, a) { return s + Number(a.saldoDivida || 0); }, 0));
+  var totalPagoDividas = round2(acordos.reduce(function(s, a) { return s + Number(a.valorTotalPago || 0); }, 0));
+  var contasAbertas = acordos.filter(function(a) { return a.status !== 'Quitada'; });
+  var somaValorParcelas = round2(contasAbertas.reduce(function(s, a) { return s + Number(a.valorParcela || 0); }, 0));
+  var totalParcelasRest = contasAbertas.reduce(function(s, a) { return s + Number(a.parcelasRestantes || 0); }, 0);
+
+  $('acTotalDividas').textContent = br(totalDividasNeg);
+  $('acQtdContas').textContent = acordos.length + ' conta(s) (' + contasAbertas.length + ' em aberto)';
+  $('acTotalRestante').textContent = br(totalRestanteDividas);
+  $('acTotalPagoGeral').textContent = 'Total já pago: ' + br(totalPagoDividas);
+  $('acSomaParcelas').textContent = br(somaValorParcelas);
+  $('acParcelasRestantesGeral').textContent = totalParcelasRest + ' parcela(s) restante(s)';
+
+  $('listaAcordos').innerHTML = acordos.map(function(ac) {
+    var quitada = ac.status === 'Quitada';
+    var jurosTotalAc = Number(ac.totalJuros || 0);
+    return '<div class="panel" style="padding:12px;margin:10px 0">' +
+      '<div class="item"><span>' +
+        '<b>' + esc(ac.descricao) + '</b>' +
+        '<span class="badge ' + (quitada ? 'badge-paid' : 'badge-open') + '" style="margin-left:6px">' + esc(ac.status) + '</span>' +
+        '<div class="small" style="margin-top:4px"><b>Tipo:</b> ' + esc(ac.tipo) + ' · <b>Data da negociação:</b> ' + esc(ac.dataNegociacao || '—') + '</div>' +
+        '<div class="small"><b>Valor original:</b> ' + br(ac.valorOriginal) + ' · <b>Desconto:</b> ' + br(ac.desconto) + ' · <b>Valor negociado:</b> ' + br(ac.valorNegociado) + ' · <b>Entrada:</b> ' + br(ac.entrada) + '</div>' +
+        '<div class="small"><b>Valor pago (parcelas):</b> <span class="green">' + br(ac.valorPago) + '</span>' + (jurosTotalAc > 0 ? ' · <b>Juros por atraso:</b> <span class="red">' + br(jurosTotalAc) + '</span>' : '') + ' · <b>Valor total pago:</b> <span class="green">' + br(ac.valorTotalPago) + '</span> · <b>Saldo da dívida:</b> <span class="red">' + br(ac.saldoDivida) + '</span></div>' +
+        '<div class="small"><b>Nº de parcelas:</b> ' + ac.numParcelas + ' · <b>Pagas:</b> ' + ac.parcelasPagas + ' · <b>Restantes:</b> ' + ac.parcelasRestantes + ' · <b>Valor da parcela:</b> ' + br(ac.valorParcela) + '</div>' +
+        '<div class="small"><b>1ª cobrança:</b> ' + esc(ac.primeiraCobranca || '—') + ' · <b>Término:</b> ' + esc(ac.termino || '—') + (ac.quitadaEm ? ' · <b>Quitada em:</b> ' + esc(ac.quitadaEm) : '') + '</div>' +
+      '</span><button type="button" class="ghost" onclick="del(\'acordos\',' + ac.id + ')">Excluir</button></div>' +
+      ac.parcelas.map(function(p) {
+        var valJuros = Number(p.juros || 0);
+        var valFinal = round2(Number(p.valor || 0) + valJuros);
+        return '<div class="item" style="flex-wrap:wrap;gap:8px">' +
+          '<span class="small">Parcela ' + p.numero + '/' + ac.numParcelas + ' · vence ' + esc(p.vencimento) + ' · <b>' + br(p.valor) + '</b>' + (valJuros > 0 ? ' + juros <b class="red">' + br(valJuros) + '</b> = <b>' + br(valFinal) + '</b>' : '') + (p.pago && p.dataPagamento ? ' (paga em ' + esc(p.dataPagamento) + ')' : '') + '</span>' +
+          '<div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap">' +
+            '<label style="margin:0;display:inline-flex;align-items:center;gap:5px" class="small">Juros (R$): <input type="number" step="0.01" min="0" value="' + (valJuros > 0 ? valJuros.toFixed(2) : '') + '" placeholder="0,00" onchange="alterarJurosParcelaAcordo(' + ac.id + ',' + p.numero + ',this.value)" style="width:88px;padding:5px 7px;text-align:right"></label>' +
+            '<label style="margin:0;min-width:68px;display:inline-flex;align-items:center;gap:5px;cursor:pointer"><input type="checkbox" ' + (p.pago ? 'checked' : '') + ' onchange="toggleParcelaAcordo(' + ac.id + ',' + p.numero + ',this.checked)" style="width:auto"> Paga</label>' +
+          '</div></div>';
+      }).join('') +
+    '</div>';
+  }).join('') || 'Nenhuma conta parcelada cadastrada.';
+
+  var b = benefitBalances();
+  $('saldoVale').textContent = br(b.saldoTotal);
+  $('saldoVale').className = 'value ' + (b.saldoTotal >= 0 ? 'green' : 'red');
+  $('gastoValeMes').textContent = br(b.gastoMes);
+  $('ganhoValeMes').textContent = 'Ganho no mês: ' + br(b.ganhoMes);
+
+  var mesesOrdenados = Object.keys(b.porMes).sort(function(a, z) { return z.localeCompare(a); });
+  $('resumoMensalVale').innerHTML = mesesOrdenados.map(function(mes) {
+    var info = b.porMes[mes];
+    var diff = info.ganho - info.gasto;
+    return '<div class="item"><span><b>' + esc(mes) + '</b><div class="small">Ganho: ' + br(info.ganho) + ' · Gasto: ' + br(info.gasto) + '</div></span><b class="' + (diff >= 0 ? 'green' : 'red') + '">Saldo: ' + br(diff) + '</b></div>';
+  }).join('') || 'Nenhum registro mensal ainda.';
+
+  $('histBenef').innerHTML = b.itensHistorico.map(function(x) {
+    return '<div class="item"><span><b>' + esc(x.descricao) + '</b><div class="small">' + esc(x.data) + ' · ' + (x.tipo === 'credito' ? 'Crédito recebido' : 'Gasto no Vale') + '</div></span><span style="text-align:right"><b class="' + (x.tipo === 'credito' ? 'green' : 'red') + '">' + (x.tipo === 'credito' ? '+' : '−') + ' ' + br(x.valor) + '</b><br><button type="button" class="ghost" onclick="del(\'' + x.origem + '\',' + x.id + ')">Excluir</button></span></div>';
+  }).join('') || 'Nenhuma movimentação no Vale ainda.';
+
+  $('compraCartao').innerHTML = '<option value="">Selecione um cartão</option>' + cartoes.map(function(x) { return '<option value="' + x.id + '">' + esc(x.nome) + '</option>'; }).join('');
+  $('listaCartoes').innerHTML = cartoes.map(function(x) {
+    var total = compras.filter(function(c) { return c.cardId === x.id && !c.pago; }).reduce(function(a, c) { return a + c.valorParcela; }, 0);
+    return '<div class="item"><span><b>' + esc(x.nome) + '</b><div class="small">' + esc(x.banco || '') + ' · Limite ' + br(x.limite) + ' · fecha dia ' + esc(x.fechamento || '—') + ' · vence dia ' + esc(x.venc || '—') + ' · parcelas em aberto ' + br(total) + '</div></span><button type="button" class="ghost" onclick="del(\'cartoes\',' + x.id + ')">Excluir</button></div>';
+  }).join('') || 'Nenhum cartão cadastrado.';
+
+  var mesAtual = new Date().toISOString().slice(0, 7),
+      compMes = compras.filter(function(c) { return c.mes === mesAtual; }),
+      totalMes = compMes.reduce(function(a, c) { return a + c.valorParcela; }, 0),
+      pend = compras.filter(function(c) { return !c.pago; }).reduce(function(a, c) { return a + c.valorParcela; }, 0);
+  $('totalCartoesMes').textContent = br(totalMes);
+  $('pendenteCartoes').textContent = br(pend);
+
+  $('listaCompras').innerHTML = compras.slice().sort(function(a, b) { return String(a.vencimento).localeCompare(String(b.vencimento)); }).map(function(c) {
+    return '<div class="item"><span><b>' + esc(c.cartao) + ' · ' + esc(c.descricao) + '</b><div class="small">' + esc(c.categoria) + ' · ' + c.parcela + '/' + c.n + ' · fatura ' + esc(c.mes) + ' · vence ' + esc(c.vencimento) + ' · ' + br(c.valorParcela) + '</div></span><label style="margin:0;min-width:76px"><input type="checkbox" ' + (c.pago ? 'checked' : '') + ' onchange="marcarCompra(' + c.id + ',this.checked)" style="width:auto"> Paga</label></div>';
+  }).join('') || 'Nenhuma compra cadastrada.';
+
+  var receber = 0, pagar = 0;
+  dividas.forEach(function(d) {
+    var info = resumoItemDivida(d);
+    if (d.direcao === 'receber') receber += info.saldo;
+    else pagar += info.saldo;
+  });
+  $('totalReceber').textContent = br(receber);
+  $('totalPagar').textContent = br(pagar);
+
+  $('listaDividas').innerHTML = dividas.map(function(d) {
+    var info = resumoItemDivida(d);
+    var isRec = d.direcao === 'receber';
+    var labelAcao = isRec ? 'Recebido' : 'Pago';
+    var badgeStatus = info.quitado
+      ? '<span class="badge badge-paid" style="margin-left:6px">' + (isRec ? 'Recebido / Quitado' : 'Quitado') + '</span>'
+      : '<span class="badge badge-open" style="margin-left:6px">' + (info.valorTotal === 0 && !info.temParc ? 'Valor em aberto' : 'Em aberto') + '</span>';
+
+    if (info.temParc) {
+      return '<div class="panel" style="padding:12px;margin:8px 0">' +
+        '<div class="item"><span><b>' + (isRec ? 'A receber de' : 'A pagar para') + ' ' + esc(d.pessoa) + '</b> ' + badgeStatus +
+          '<div class="small">' + esc(d.tipo) + ' · ' + esc(d.nome) + (d.obs ? ' · ' + esc(d.obs) : '') + '</div>' +
+          '<div class="small">Parcelado (' + d.parcelas.length + 'x) · Total: <b>' + br(info.valorTotal) + '</b> · ' + labelAcao + ': <b class="green">' + br(info.pago) + '</b> · Em aberto: <b class="red">' + br(info.saldo) + '</b></div>' +
+        '</span><button type="button" class="ghost" onclick="del(\'dividas\',' + d.id + ')">Excluir</button></div>' +
+        d.parcelas.map(function(p) {
+          return '<div class="item" style="flex-wrap:wrap;gap:8px">' +
+            '<span class="small"><b>Parcela ' + p.numero + '/' + d.parcelas.length + '</b> · vence ' + esc(p.vencimento) + '</span>' +
+            '<div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap">' +
+              '<label style="margin:0;display:inline-flex;align-items:center;gap:5px" class="small">Valor (R$): <input type="number" step="0.01" min="0" value="' + (Number(p.valor || 0) > 0 ? Number(p.valor).toFixed(2) : '') + '" placeholder="Em aberto" onchange="alterarValorParcelaDivida(' + d.id + ',' + p.numero + ',this.value)" style="width:105px;padding:5px 7px;text-align:right"></label>' +
+              '<label style="margin:0;min-width:82px;display:inline-flex;align-items:center;gap:5px;cursor:pointer"><input type="checkbox" ' + (p.pago ? 'checked' : '') + ' onchange="marcarParcelaDivida(' + d.id + ',' + p.numero + ',this.checked)" style="width:auto"> ' + (isRec ? 'Recebida' : 'Paga') + '</label>' +
+            '</div></div>';
+        }).join('') +
+      '</div>';
+    } else {
+      var pags = Array.isArray(d.pagamentos) ? d.pagamentos : [];
+      return '<div class="panel" style="padding:12px;margin:8px 0">' +
+        '<div class="item" style="flex-wrap:wrap"><span><b>' + (isRec ? 'A receber de' : 'A pagar para') + ' ' + esc(d.pessoa) + '</b> ' + badgeStatus +
+          '<div class="small">' + esc(d.tipo) + ' · ' + esc(d.nome) + (d.dataRegistro ? ' · Data: ' + esc(d.dataRegistro) : '') + (d.obs ? ' · ' + esc(d.obs) : '') + '</div>' +
+          '<div class="small">Sem parcelas fixas · Já ' + (isRec ? 'recebido' : 'pago') + ': <b class="green">' + br(info.pago) + '</b> · Falta / Em aberto: <b class="red">' + (info.valorTotal > 0 ? br(info.saldo) : 'Em aberto') + '</b></div>' +
+        '</span><div style="display:flex;align-items:center;gap:8px">' +
+          '<label style="margin:0;display:inline-flex;align-items:center;gap:5px;cursor:pointer" class="small"><input type="checkbox" ' + (info.quitado ? 'checked' : '') + ' onchange="toggleQuitadoDivida(' + d.id + ',this.checked)" style="width:auto"> Quitado</label>' +
+          '<button type="button" class="ghost" onclick="del(\'dividas\',' + d.id + ')">Excluir</button>' +
+        '</div></div>' +
+        '<div class="item" style="flex-wrap:wrap;gap:8px;background:var(--bg);padding:9px 10px;border-radius:10px;margin:6px 0">' +
+          '<span class="small"><b>Valor total combinado (R$):</b> <span class="small">(deixe vazio/0 se for livre)</span></span>' +
+          '<input type="number" step="0.01" min="0" value="' + (info.valorTotal > 0 ? info.valorTotal.toFixed(2) : '') + '" placeholder="Em aberto" onchange="alterarValorTotalDividaLivre(' + d.id + ',this.value)" style="width:130px;padding:6px 8px;text-align:right">' +
+        '</div>' +
+        '<div style="padding:8px 0;border-bottom:1px solid var(--line)">' +
+          '<div class="small" style="margin-bottom:6px"><b>Anotar valor ' + (isRec ? 'recebido' : 'pago') + ' (qualquer valor / data):</b></div>' +
+          '<div class="grid-3" style="gap:8px">' +
+            '<input type="date" id="divPagData_' + d.id + '" value="' + hojeISO + '" style="padding:8px">' +
+            '<input type="number" id="divPagVal_' + d.id + '" min="0.01" step="0.01" placeholder="Valor R$ (ex.: 100,00)" style="padding:8px">' +
+            '<input type="text" id="divPagObs_' + d.id + '" placeholder="Obs. opcional" style="padding:8px">' +
+          '</div>' +
+          '<button type="button" class="primary" style="margin-top:8px;padding:9px 12px" onclick="adicionarAbatimentoDivida(' + d.id + ')">+ Anotar ' + (isRec ? 'recebimento' : 'pagamento') + '</button>' +
+        '</div>' +
+        (pags.length > 0 ? pags.map(function(pg) {
+          return '<div class="item"><span class="small">' + esc(pg.data) + ' · ' + (isRec ? 'Recebido' : 'Pago') + ': <b class="' + (isRec ? 'green' : 'red') + '">' + br(pg.valor) + '</b>' + (pg.obs ? ' · ' + esc(pg.obs) : '') + '</span><button type="button" class="ghost" style="padding:4px 9px;font-size:12px" onclick="removerAbatimentoDivida(' + d.id + ',' + pg.id + ')">Remover</button></div>';
+        }).join('') : '<div class="small" style="padding-top:8px">Nenhum valor anotado ainda.</div>') +
+      '</div>';
+    }
+  }).join('') || 'Nenhum registro cadastrado.';
+
+  var mesFixRef = $('fixMesRef') ? $('fixMesRef').value || month : month;
+  var totalPrevFix = round2(fixas.reduce(function(s, f) { return s + Number(f.valor || 0); }, 0));
+  var totalPagoFix = 0;
+  var totalAbertoFix = 0;
+
+  fixas.forEach(function(f) {
+    var pag = getPagamentoFixaMes(f, mesFixRef);
+    var valFinal = calcularValorFinalFixa(f, pag);
+    if (pag && pag.pago) totalPagoFix = round2(totalPagoFix + valFinal);
+    else totalAbertoFix = round2(totalAbertoFix + valFinal);
+  });
+
+  if ($('fixTotalPrevisto')) $('fixTotalPrevisto').textContent = br(totalPrevFix);
+  if ($('fixResumoQtd')) $('fixResumoQtd').textContent = fixas.length + ' conta(s) fixa(s)';
+  if ($('fixTotalPagoMes')) $('fixTotalPagoMes').textContent = br(totalPagoFix);
+  if ($('fixTotalAbertoMes')) $('fixTotalAbertoMes').textContent = 'Em aberto: ' + br(totalAbertoFix);
+
+  $('listaFixas').innerHTML = fixas.map(function(x) {
+    var pag = getPagamentoFixaMes(x, mesFixRef) || { pago: false, dataPagamento: '', juros: 0, desconto: 0 };
+    var isPago = Boolean(pag.pago);
+    var valJuros = Number(pag.juros || 0);
+    var valDesc = Number(pag.desconto || 0);
+    var valFinal = calcularValorFinalFixa(x, pag);
+
+    return '<div class="panel" style="padding:12px;margin:8px 0">' +
+      '<div class="item" style="flex-wrap:wrap"><span>' +
+        '<b>' + esc(x.nome) + '</b>' +
+        '<span class="badge ' + (isPago ? 'badge-paid' : 'badge-open') + '" style="margin-left:6px">' + (isPago ? 'Paga neste mês' : 'Em aberto') + '</span>' +
+        '<div class="small" style="margin-top:4px">Valor base: <b>' + br(x.valor) + '</b> · vence dia <b>' + esc(x.venc || '—') + '</b>' +
+        ((valJuros > 0 || valDesc > 0) ? ' · Valor final: <b class="' + (valJuros > valDesc ? 'red' : 'green') + '">' + br(valFinal) + '</b>' : '') + '</div>' +
+      '</span><div style="display:flex;align-items:center;gap:8px">' +
+        '<button type="button" class="ghost" style="padding:6px 10px" onclick="editarFixa(' + x.id + ')">Editar</button>' +
+        '<button type="button" class="ghost" style="padding:6px 10px" onclick="del(\'fixas\',' + x.id + ')">Excluir</button>' +
+      '</div></div>' +
+      '<div style="display:flex;align-items:center;gap:12px;flex-wrap:wrap;padding-top:8px">' +
+        '<label style="margin:0;display:inline-flex;align-items:center;gap:6px;cursor:pointer;font-weight:650;color:var(--ink)"><input type="checkbox" ' + (isPago ? 'checked' : '') + ' onchange="togglePagoFixaMes(' + x.id + ',\'' + mesFixRef + '\',this.checked)" style="width:auto"> Pago em ' + esc(mesFixRef) + '</label>' +
+        '<label style="margin:0;display:inline-flex;align-items:center;gap:5px" class="small">Data pag.: <input type="date" value="' + esc(pag.dataPagamento || '') + '" onchange="atualizarDetalheFixaMes(' + x.id + ',\'' + mesFixRef + '\',\'dataPagamento\',this.value)" style="width:142px;padding:5px 7px"></label>' +
+        '<label style="margin:0;display:inline-flex;align-items:center;gap:5px" class="small">Juros atraso (R$): <input type="number" step="0.01" min="0" value="' + (valJuros > 0 ? valJuros.toFixed(2) : '') + '" placeholder="0,00" onchange="atualizarDetalheFixaMes(' + x.id + ',\'' + mesFixRef + '\',\'juros\',this.value)" style="width:92px;padding:5px 7px;text-align:right"></label>' +
+        '<label style="margin:0;display:inline-flex;align-items:center;gap:5px" class="small">Desconto (R$): <input type="number" step="0.01" min="0" value="' + (valDesc > 0 ? valDesc.toFixed(2) : '') + '" placeholder="0,00" onchange="atualizarDetalheFixaMes(' + x.id + ',\'' + mesFixRef + '\',\'desconto\',this.value)" style="width:92px;padding:5px 7px;text-align:right"></label>' +
+      '</div></div>';
+  }).join('') || 'Nenhuma conta fixa cadastrada.';
+
+  $('usoServico').innerHTML = '<option value="">Selecione um serviço</option>' + servicos.map(function(x) { return '<option value="' + x.id + '">' + esc(x.nome) + ' · ' + br(x.valor) + ' por vez</option>'; }).join('');
+  $('listaServicos').innerHTML = servicos.map(function(x) {
+    var count = usos.filter(function(u) { return u.servicoId === x.id && u.status === 'utilizado'; }).reduce(function(a, u) { return a + u.quantidade; }, 0);
+    return '<div class="item"><span><b>' + esc(x.nome) + '</b><div class="small">' + br(x.valor) + ' por utilização · ' + count + ' realizada(s)' + (x.obs ? ' · ' + esc(x.obs) : '') + '</div></span><button type="button" class="ghost" onclick="del(\'servicos\',' + x.id + ')">Excluir</button></div>';
+  }).join('') || 'Nenhum serviço cadastrado.';
+
+  var mesServ = new Date().toISOString().slice(0, 7),
+      realizados = usos.filter(function(u) { return u.status === 'utilizado' && u.data && u.data.slice(0, 7) === mesServ; }),
+      totalServ = realizados.reduce(function(a, u) { return a + u.total; }, 0),
+      qtdServ = realizados.reduce(function(a, u) { return a + u.quantidade; }, 0),
+      pendServ = usos.filter(function(u) { return u.status === 'utilizado' && !u.pago; }).reduce(function(a, u) { return a + u.total; }, 0);
+  $('servTotalMes').textContent = br(totalServ);
+  $('servQtdMes').textContent = qtdServ + ' utilização(ões)';
+  $('servPendente').textContent = br(pendServ);
+
+  $('listaUsos').innerHTML = usos.slice().sort(function(a, b) { return String(b.data).localeCompare(String(a.data)); }).map(function(u) {
+    return '<div class="item"><span><b>' + esc(u.nome) + '</b><div class="small">' + esc(u.data) + ' · ' + u.quantidade + ' × ' + br(u.valorUnitario) + ' = <b>' + br(u.total) + '</b> · ' + (u.status === 'agendado' ? 'Agendado' : 'Utilizado') + '</div><div class="small"><label style="display:inline-flex;align-items:center;gap:5px;margin-right:12px"><input type="checkbox" ' + (u.status === 'utilizado' ? 'checked' : '') + ' onchange="atualizarUso(' + u.id + ',\'status\',this.checked?\'utilizado\':\'agendado\')" style="width:auto"> Já aconteceu</label><label style="display:inline-flex;align-items:center;gap:5px"><input type="checkbox" ' + (u.pago ? 'checked' : '') + ' onchange="atualizarUso(' + u.id + ',\'pago\',this.checked)" style="width:auto"> Pago</label></div></span><button type="button" class="ghost" onclick="del(\'usos\',' + u.id + ')">Excluir</button></div>';
+  }).join('') || 'Nenhuma utilização registrada.';
+
+  $('listaMetas').innerHTML = metas.map(function(x) {
+    if (!Array.isArray(x.parcelas) || x.parcelas.length === 0) {
+      return '<div class="item"><span><b>' + esc(x.nome) + '</b><div class="small">Objetivo: ' + br(x.valor) + '</div></span><button type="button" class="ghost" onclick="del(\'metas\',' + x.id + ')">Excluir</button></div>';
+    }
+    var totalGuardado = x.parcelas.filter(function(p) { return p.pago; }).reduce(function(s, p) {
+      var v = p.valorPago !== undefined ? p.valorPago : p.valorPrevisto;
+      return s + Number(v || 0);
+    }, 0);
+    var falta = Math.max(0, Math.round((x.valor - totalGuardado) * 100) / 100);
+    var qtdMarcadas = x.parcelas.filter(function(p) { return p.pago; }).length;
+    var marcadasList = x.parcelas.filter(function(p) { return p.pago; });
+    var ultChecklist = marcadasList[marcadasList.length - 1];
+    var conclusaoExibida = (qtdMarcadas === x.parcelas.length && ultChecklist)
+      ? (ultChecklist.dataRealizada || ultChecklist.dataPrevista)
+      : (x.dataConclusao || x.parcelas[x.parcelas.length - 1].dataPrevista);
+
+    return '<div class="panel" style="padding:12px;margin:8px 0">' +
+      '<div class="item"><span>' +
+        '<b>' + esc(x.nome) + '</b>' +
+        '<div class="small">Desejado: <b>' + br(x.valor) + '</b> · Guardado: <b class="green">' + br(totalGuardado) + '</b> · Falta: <b class="red">' + br(falta) + '</b></div>' +
+        '<div class="small">Parcelado em ' + x.parcelas.length + 'x · Início: ' + esc(x.dataInicio || '—') + ' · Conclusão: <b>' + esc(conclusaoExibida || '—') + '</b> (' + qtdMarcadas + '/' + x.parcelas.length + ' concluídas)</div>' +
+      '</span><button type="button" class="ghost" onclick="del(\'metas\',' + x.id + ')">Excluir</button></div>' +
+      x.parcelas.map(function(p) {
+        var valAtual = Number(p.valorPago !== undefined ? p.valorPago : (p.valorPrevisto || 0));
+        return '<div class="item" style="flex-wrap:wrap">' +
+          '<label style="margin:0;display:inline-flex;align-items:center;gap:6px;cursor:pointer"><input type="checkbox" ' + (p.pago ? 'checked' : '') + ' onchange="toggleParcelaMeta(' + x.id + ',' + p.numero + ',this.checked)" style="width:auto"><span><b>Parcela ' + p.numero + '/' + x.parcelas.length + '</b> · ' + esc(p.dataPrevista) + (p.pago && p.dataRealizada ? ' (feito em ' + esc(p.dataRealizada) + ')' : '') + '</span></label>' +
+          '<div style="display:flex;align-items:center;gap:6px"><span class="small">R$</span><input type="number" step="0.01" min="0" value="' + valAtual.toFixed(2) + '" onchange="alterarValorParcelaMeta(' + x.id + ',' + p.numero + ',this.value)" style="width:105px;padding:6px 8px;text-align:right"></div>' +
+        '</div>';
+      }).join('') +
+    '</div>';
+  }).join('') || 'Nenhuma meta cadastrada.';
+
+  var cats = {};
+  m.filter(function(x) { return x.tipo === 'Despesa'; }).forEach(function(x) { cats[x.categoria] = (cats[x.categoria] || 0) + x.valor; });
+  $('relatorio').innerHTML = Object.entries(cats).sort(function(a, b) { return b[1] - a[1]; }).map(function(entry) {
+    return '<div class="item"><span>' + esc(entry[0]) + '</span><b>' + br(entry[1]) + '</b></div>';
+  }).join('') || 'Registre despesas para visualizar o relatório.';
+}
+
+function rowMov(x) {
+  return '<div class="item"><span><b>' + esc(x.descricao) + '</b><div class="small">' + esc(x.data) + ' · ' + esc(x.categoria) + ' · ' + esc(x.forma) + (x.obs ? ' · ' + esc(x.obs) : '') + '</div></span><span style="text-align:right"><b class="' + (x.tipo === 'Receita' ? 'green' : 'red') + '">' + (x.tipo === 'Receita' ? '+' : '−') + ' ' + br(x.valor) + '</b><br><button type="button" class="ghost" onclick="del(\'movs\',' + x.id + ')">Excluir</button></span></div>';
+}
+
+function esc(s) {
+  return String(s === null || s === undefined ? '' : s).replace(/[&<>"']/g, function(c) {
+    return ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c];
+  });
+}
+
+function exportarCSV() {
+  var rows = [['Tipo', 'Data', 'Descrição', 'Valor', 'Categoria', 'Forma', 'Observação']].concat(movs.map(function(x) {
+    return [x.tipo, x.data, x.descricao, Number(x.valor || 0).toFixed(2).replace('.', ','), x.categoria, x.forma, x.obs || ''];
+  }));
+  var csv = '\ufeff' + rows.map(function(r) {
+    return r.map(function(v) { return '"' + String(v).replace(/"/g, '""') + '"'; }).join(';');
+  }).join('\r\n');
+  download('meu-financeiro-lancamentos.csv', csv, 'text/csv;charset=utf-8');
+}
+
+function backup() {
+  download('meu-financeiro-backup.json', JSON.stringify({ movs: movs, cartoes: cartoes, compras: compras, acordos: acordos, dividas: dividas, fixas: fixas, servicos: servicos, usos: usos, metas: metas, benef: load('benef', []) }, null, 2), 'application/json');
+}
+
+function download(name, data, type) {
+  var a = document.createElement('a'), u = URL.createObjectURL(new Blob([data], { type: type }));
+  a.href = u;
+  a.download = name;
+  a.click();
+  URL.revokeObjectURL(u);
+}
+
+function salvarUrl() {
+  url = $('scriptUrl').value.trim();
+  localStorage.setItem('mf_url', url);
+  $('syncStatus').textContent = url ? 'URL salva. Faça um teste de sincronização.' : 'URL removida.';
+}
+
+function getRemote() {
+  return new Promise(function(resolve, reject) {
+    var cb = 'mf_cb_' + Date.now() + '_' + Math.floor(Math.random() * 100000);
+    var sc = document.createElement('script');
+    var timer = setTimeout(function() { cleanup(); reject(new Error('Tempo esgotado ao consultar a planilha.')); }, 15000);
+    function cleanup() { clearTimeout(timer); delete window[cb]; sc.remove(); }
+    window[cb] = function(r) { cleanup(); resolve(r); };
+    sc.onerror = function() { cleanup(); reject(new Error('Não foi possível acessar a planilha.')); };
+    sc.src = url + (url.indexOf('?') !== -1 ? '&' : '?') + 'action=all&callback=' + encodeURIComponent(cb) + '&t=' + Date.now();
+    document.body.appendChild(sc);
+  });
+}
+
+async function syncAll(silencioso) {
+  if (!url) {
+    if (!silencioso) $('syncStatus').textContent = 'Cole primeiro a URL do Apps Script.';
+    return;
+  }
+  var btn = document.querySelector('[onclick="syncAll()"]');
+  if (btn) btn.disabled = true;
+  $('syncStatus').textContent = 'Enviando seus dados ao Google Planilhas...';
+  try {
+    var snapshot = { movs: movs, cartoes: cartoes, compras: compras, acordos: acordos, dividas: dividas, fixas: fixas, servicos: servicos, usos: usos, metas: metas, benef: load('benef', []) };
+    var requestId = 'mf_' + Date.now() + '_' + Math.floor(Math.random() * 1000000);
+    await fetch(url, {
+      method: 'POST',
+      mode: 'no-cors',
+      headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+      body: JSON.stringify({ action: 'syncSnapshot', requestId: requestId, payload: snapshot })
+    });
+    var remote = null;
+    var deadline = Date.now() + 25000;
+    while (Date.now() < deadline) {
+      await new Promise(function(resolve) { setTimeout(resolve, 900); });
+      remote = await getRemote();
+      if (remote && remote.ok && remote.lastSync === requestId) break;
+    }
+    if (!remote || !remote.ok) throw new Error((remote && remote.error) || 'Não foi possível confirmar a resposta da planilha.');
+    var keys = Object.keys(snapshot);
+    var received = keys.reduce(function(n, k) { return n + (Number((remote.counts || {})[k]) || 0); }, 0);
+    $('syncStatus').textContent = 'Conectado! ' + received + ' registros conferidos na planilha.';
+    if (!silencioso) alert('Sincronização concluída!');
+  } catch (e) {
+    $('syncStatus').textContent = 'Falha na sincronização: ' + e.message;
+    if (!silencioso) alert('Não foi possível concluir a sincronização: ' + e.message);
+  } finally {
+    if (btn) btn.disabled = false;
+  }
+}
+
+bindUI();
+aplicarTema(JSON.parse(localStorage.getItem('mf_cores') || 'null') || CORES_PADRAO);
+atualizarBadgeCloud();
+render();
+if (getFirebaseEndpoint()) puxarDoFirebase(true);
+</script>
+</body>
+</html>
