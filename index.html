@@ -615,8 +615,10 @@ function atualizarBadgeCloud(textoExtra = '') {
 }
 
 function abrirModalCloud() {
-  $('fbUrl').value = cloudCfg.url || '';$('fbUser').value = cloudCfg.user || '';
-  $('fbPin').value = cloudCfg.pin || '';$('modalCloud').classList.remove('hidden');
+  $('fbUrl').value = cloudCfg.url || '';
+  $('fbUser').value = cloudCfg.user || '';
+  $('fbPin').value = cloudCfg.pin || '';
+  $('modalCloud').classList.remove('hidden');
 }
 
 function fecharModalCloud() {
@@ -648,10 +650,10 @@ async function enviarParaFirebase(silencioso = false) {
     });
     if (!res.ok) throw new Error('Erro HTTP ' + res.status);
     atualizarBadgeCloud('online');
-    if ($('fbStatus'))$('fbStatus').textContent = 'Sincronizado com sucesso às ' + new Date().toLocaleTimeString('pt-BR') + '.';
+    if ($('fbStatus')) $('fbStatus').textContent = 'Sincronizado com sucesso às ' + new Date().toLocaleTimeString('pt-BR') + '.';
   } catch (e) {
     atualizarBadgeCloud('erro');
-    if ($('fbStatus'))$('fbStatus').textContent = 'Falha ao enviar: ' + e.message;
+    if ($('fbStatus')) $('fbStatus').textContent = 'Falha ao enviar: ' + e.message;
     if (!silencioso) alert('Não foi possível salvar na nuvem: ' + e.message);
   }
 }
@@ -662,3 +664,805 @@ async function puxarDoFirebase(silencioso = false) {
     if (!silencioso) alert('Preencha a URL do Firebase, o Usuário e o PIN primeiro.');
     return false;
   }
+  try {
+    let res = await fetch(ep + '?t=' + Date.now());
+    if (!res.ok) throw new Error('Erro HTTP ' + res.status + ' (confira a URL e as regras do Firebase)');
+    let data = await res.json();
+    let temDadosLocais = (movs.length + cartoes.length + compras.length + acordos.length + dividas.length + fixas.length + servicos.length + usos.length + metas.length + load('benef', []).length) > 0;
+
+    if (data && typeof data === 'object') {
+      let hashRemoto = JSON.stringify({
+        movs: data.movs || [], cartoes: data.cartoes || [], compras: data.compras || [],
+        acordos: data.acordos || [], dividas: data.dividas || [], fixas: data.fixas || [],
+        servicos: data.servicos || [], usos: data.usos || [], metas: data.metas || [], benef: data.benef || []
+      });
+      if (hashRemoto !== lastSyncedHash) {
+        aplicarSnapshotRemoto(data);
+      }
+      atualizarBadgeCloud('online');
+      if ($('fbStatus')) $('fbStatus').textContent = 'Dados atualizados às ' + new Date().toLocaleTimeString('pt-BR') + '.';
+      if (!silencioso) alert('Dados baixados e atualizados com sucesso!');
+      return true;
+    } else if (temDadosLocais) {
+      await enviarParaFirebase(true);
+      if ($('fbStatus')) $('fbStatus').textContent = 'Conta criada na nuvem e dados locais enviados!';
+      if (!silencioso) alert('Conta conectada! Seus dados atuais foram enviados para a nuvem.');
+      return true;
+    } else {
+      atualizarBadgeCloud('online');
+      if ($('fbStatus')) $('fbStatus').textContent = 'Conta conectada! Nenhum registro anterior encontrado na nuvem.';
+      if (!silencioso) alert('Conta conectada com sucesso!');
+      return true;
+    }
+  } catch (e) {
+    atualizarBadgeCloud('erro');
+    if ($('fbStatus')) $('fbStatus').textContent = 'Erro de conexão: ' + e.message;
+    if (!silencioso) alert('Erro ao conectar: ' + e.message);
+    return false;
+  }
+}
+
+async function conectarCloud() {
+  let uUrl = $('fbUrl').value.trim().replace(/\/+$/, '');
+  let uName = normalizarUser($('fbUser').value);
+  let uPin = $('fbPin').value.trim();
+
+  if (!uUrl.startsWith('https://')) {
+    return alert('Cole a URL completa do Firebase (começando com https://...).');
+  }
+  if (uName.length < 3) {
+    return alert('Escolha um nome de usuário com pelo menos 3 letras ou números.');
+  }
+  if (uPin.length < 4) {
+    return alert('Informe um PIN de pelo menos 4 dígitos.');
+  }
+
+  cloudCfg = { url: uUrl, user: uName, pin: uPin };
+  localStorage.setItem('mf_cloud_cfg', JSON.stringify(cloudCfg));
+  $('fbStatus').textContent = 'Conectando...';
+  let ok = await puxarDoFirebase(false);
+  if (ok) fecharModalCloud();
+}
+
+function desconectarCloud() {
+  if (!confirm('Desconectar este aparelho da nuvem? Os dados permanecem salvos localmente neste navegador.')) return;
+  cloudCfg = { url: '', user: '', pin: '' };
+  localStorage.removeItem('mf_cloud_cfg');
+  atualizarBadgeCloud();
+  $('fbStatus').textContent = 'Desconectado da nuvem.';
+}
+
+window.addEventListener('focus', () => { if (getFirebaseEndpoint()) puxarDoFirebase(true); });
+document.addEventListener('visibilitychange', () => {
+  if (!document.hidden && getFirebaseEndpoint()) puxarDoFirebase(true);
+});
+setInterval(() => {
+  if (!document.hidden && getFirebaseEndpoint()) puxarDoFirebase(true);
+}, 15000);
+
+const hojeISO = new Date().toISOString().slice(0, 10);
+$('usoData').value = hojeISO;
+$('valeDataCredito').value = hojeISO;
+$('valeDataGasto').value = hojeISO;
+$('data').value = hojeISO;
+$('compraData').value = hojeISO;
+$('compraMes').value = hojeISO.slice(0, 7);
+$('devedorMes').value = hojeISO.slice(0, 7);
+$('fixMesRef').value = hojeISO.slice(0, 7);
+$('metaInicio').value = hojeISO;
+$('acDataNeg').value = hojeISO;
+$('acPrimeiraCobranca').value = hojeISO;
+atualizarPreviewMeta();
+atualizarPreviewAcordo();
+$('compraVenc').value = hojeISO;
+$('divVenc').value = hojeISO;
+$('divDataLivre').value = hojeISO;
+toggleCamposParcelaDivida();
+$('scriptUrl').value = url;
+
+document.querySelectorAll('nav button').forEach(b => b.onclick = () => {
+  document.querySelectorAll('nav button').forEach(x => x.classList.toggle('active', x === b));
+  document.querySelectorAll('section').forEach(s => s.classList.toggle('hidden', s.id !== b.dataset.tab));
+});
+
+function addMov() {
+  let v = Number($('valor').value);
+  if (!$('descricao').value.trim() || v <= 0 || !Number.isFinite(v)) {
+    alert('Informe descrição e valor válido.');
+    return;
+  }
+  let x = {
+    id: Date.now(),
+    tipo: $('tipo').value,
+    data: $('data').value,
+    descricao: $('descricao').value.trim(),
+    valor: v,
+    categoria: $('categoria').value,
+    forma: $('forma').value,
+    obs: $('obs').value
+  };
+  movs.unshift(x);
+  save('movs', movs);
+  $('descricao').value = '';
+  $('valor').value = '';
+  $('obs').value = '';
+  render();
+  if (url) syncAll(true);
+  alert('Movimentação registrada!');
+}
+
+function del(k, id) {
+  if (!confirm('Excluir este registro?')) return;
+  let a = load(k).filter(x => x.id !== id);
+  save(k, a);
+  if (k === 'movs') movs = a;
+  if (k === 'cartoes') cartoes = a;
+  if (k === 'compras') compras = a;
+  if (k === 'acordos') acordos = a;
+  if (k === 'dividas') dividas = a;
+  if (k === 'fixas') {
+    fixas = a;
+    if (String($('fixEditId')?.value) === String(id)) cancelarEdicaoFixa();
+  }
+  if (k === 'servicos') servicos = a;
+  if (k === 'usos') usos = a;
+  if (k === 'metas') metas = a;
+  if (k === 'benef') save('benef', a);
+  render();
+}
+
+function calcularTerminoAcordo(primeiraDataStr, numParcelas) {
+  if (!primeiraDataStr) return '';
+  let n = Math.max(1, Math.floor(Number(numParcelas) || 1));
+  let base = new Date(primeiraDataStr + 'T12:00:00');
+  if (isNaN(base.getTime())) return '';
+  base.setMonth(base.getMonth() + (n - 1));
+  return base.toISOString().slice(0, 10);
+}
+
+function atualizarPreviewAcordo(parcelaManual = false) {
+  let orig = Math.max(0, Number($('acValorOriginal')?.value || 0));
+  let desc = Math.max(0, Number($('acDesconto')?.value || 0));
+  let neg = round2(Math.max(0, orig - desc));
+  if ($('acValorNegociado')) $('acValorNegociado').value = neg.toFixed(2);
+
+  let entrada = Math.max(0, Number($('acEntrada')?.value || 0));
+  let n = Math.max(1, Math.floor(Number($('acNumParcelas')?.value || 1)));
+  let pagasIni = Math.min(n, Math.max(0, Math.floor(Number($('acParcelasPagasIni')?.value || 0))));
+
+  let valorParcela;
+  if (parcelaManual) {
+    valorParcela = Math.max(0, Number($('acValorParcela')?.value || 0));
+  } else {
+    let baseParcelar = Math.max(0, neg - entrada);
+    valorParcela = n > 0 ? round2(baseParcelar / n) : 0;
+    if ($('acValorParcela')) $('acValorParcela').value = valorParcela.toFixed(2);
+  }
+
+  let primeira = $('acPrimeiraCobranca')?.value || '';
+  let termino = calcularTerminoAcordo(primeira, n);
+  if ($('acTermino')) $('acTermino').value = termino;
+
+  let totalParcelas = round2(valorParcela * n);
+  let totalCompromisso = round2(entrada + totalParcelas);
+  let totalPagoInicial = round2(entrada + (valorParcela * pagasIni));
+  let saldoRestante = round2(Math.max(0, totalCompromisso - totalPagoInicial));
+
+  if ($('acStatus')?.value === 'Quitada') {
+    saldoRestante = 0;
+    if ($('acQuitadaEm') && !$('acQuitadaEm').value) {
+      $('acQuitadaEm').value = hojeISO;
+    }
+  }
+
+  if ($('acPreview')) {
+    $('acPreview').innerHTML =
+      `Valor negociado: <b>${br(neg)}</b> · Parcela: <b>${br(valorParcela)}</b> (${n - pagasIni} restante(s)) · ` +
+      `Já pago: <b>${br(totalPagoInicial)}</b> · Saldo restante: <b class="red">${br(saldoRestante)}</b>`;
+  }
+}
+
+function addAcordo() {
+  let descricao = $('acDescricao').value.trim();
+  let tipo = $('acTipo').value;
+  let dataNegociacao = $('acDataNeg').value;
+  let valorOriginal = round2(Math.max(0, Number($('acValorOriginal').value || 0)));
+  let desconto = round2(Math.max(0, Number($('acDesconto').value || 0)));
+  let valorNegociado = round2(Math.max(0, valorOriginal - desconto));
+  let entrada = round2(Math.max(0, Number($('acEntrada').value || 0)));
+  let numParcelas = Math.max(1, Math.floor(Number($('acNumParcelas').value || 1)));
+  let valorParcela = round2(Math.max(0, Number($('acValorParcela').value || 0)));
+  let primeiraCobranca = $('acPrimeiraCobranca').value;
+  let termino = calcularTerminoAcordo(primeiraCobranca, numParcelas);
+  let pagasIni = Math.min(numParcelas, Math.max(0, Math.floor(Number($('acParcelasPagasIni').value || 0))));
+  let statusInput = $('acStatus').value;
+  let quitadaEm = $('acQuitadaEm').value || '';
+
+  if (!descricao || valorOriginal <= 0 || !primeiraCobranca) {
+    return alert('Preencha a descrição, o valor original e a data da primeira cobrança.');
+  }
+
+  let base = new Date(primeiraCobranca + 'T12:00:00');
+  let parcelas = [];
+  for (let i = 0; i < numParcelas; i++) {
+    let d = new Date(base);
+    d.setMonth(d.getMonth() + i);
+    let vencStr = d.toISOString().slice(0, 10);
+    let paga = (statusInput === 'Quitada') || (i < pagasIni);
+    parcelas.push({
+      numero: i + 1,
+      vencimento: vencStr,
+      valor: valorParcela,
+      juros: 0,
+      pago: paga,
+      dataPagamento: paga ? (quitadaEm || dataNegociacao || hojeISO) : ''
+    });
+  }
+
+  let novoAcordo = {
+    id: Date.now(),
+    descricao,
+    tipo,
+    dataNegociacao,
+    valorOriginal,
+    desconto,
+    valorNegociado,
+    entrada,
+    numParcelas,
+    valorParcela,
+    primeiraCobranca,
+    termino,
+    status: statusInput,
+    quitadaEm: statusInput === 'Quitada' ? (quitadaEm || hojeISO) : '',
+    parcelas
+  };
+
+  recalcularAcordo(novoAcordo);
+  acordos.unshift(novoAcordo);
+  save('acordos', acordos);
+
+  $('acDescricao').value = '';
+  $('acValorOriginal').value = '';
+  $('acDesconto').value = '0';
+  $('acEntrada').value = '0';
+  $('acNumParcelas').value = '1';
+  $('acValorParcela').value = '';
+  $('acParcelasPagasIni').value = '0';
+  $('acStatus').value = 'Em aberto';
+  $('acQuitadaEm').value = '';
+  atualizarPreviewAcordo();
+
+  render();
+  if (url) syncAll(true);
+  alert('Conta parcelada registrada com sucesso!');
+}
+
+function recalcularAcordo(ac) {
+  let numParcelas = ac.parcelas.length;
+  let parcelasPagas = ac.parcelas.filter(p => p.pago).length;
+  let parcelasRestantes = numParcelas - parcelasPagas;
+  let totalJuros = round2(ac.parcelas.reduce((s, p) => s + Number(p.juros || 0), 0));
+  let valorPagoParcelas = round2(ac.parcelas.filter(p => p.pago).reduce((s, p) => s + Number(p.valor || 0) + Number(p.juros || 0), 0));
+  let valorTotalPago = round2(Number(ac.entrada || 0) + valorPagoParcelas);
+  let saldoDivida = round2(ac.parcelas.filter(p => !p.pago).reduce((s, p) => s + Number(p.valor || 0) + Number(p.juros || 0), 0));
+
+  ac.parcelasPagas = parcelasPagas;
+  ac.parcelasRestantes = parcelasRestantes;
+  ac.totalJuros = totalJuros;
+  ac.valorPago = valorPagoParcelas;
+  ac.valorTotalPago = valorTotalPago;
+  ac.saldoDivida = saldoDivida;
+
+  if (parcelasRestantes === 0 && numParcelas > 0) {
+    ac.status = 'Quitada';
+    if (!ac.quitadaEm) {
+      let datasPag = ac.parcelas.map(p => p.dataPagamento).filter(Boolean).sort();
+      ac.quitadaEm = datasPag[datasPag.length - 1] || hojeISO;
+    }
+  } else if (ac.status === 'Quitada' && parcelasRestantes > 0) {
+    ac.status = 'Em aberto';
+    ac.quitadaEm = '';
+  }
+}
+
+function alterarJurosParcelaAcordo(acordoId, numParcela, valorJurosStr) {
+  let ac = acordos.find(x => x.id === acordoId);
+  if (!ac || !Array.isArray(ac.parcelas)) return;
+  let p = ac.parcelas.find(z => z.numero === numParcela);
+  if (!p) return;
+  p.juros = round2(Math.max(0, Number(valorJurosStr) || 0));
+  recalcularAcordo(ac);
+  save('acordos', acordos);
+  render();
+  if (url) syncAll(true);
+}
+
+function toggleParcelaAcordo(acordoId, numParcela, checked) {
+  let ac = acordos.find(x => x.id === acordoId);
+  if (!ac) return;
+  let p = ac.parcelas.find(z => z.numero === numParcela);
+  if (!p) return;
+  p.pago = checked;
+  p.dataPagamento = checked ? hojeISO : '';
+  recalcularAcordo(ac);
+  save('acordos', acordos);
+  render();
+  if (url) syncAll(true);
+}
+
+function addCartao() {
+  let nome = $('cartaoNome').value.trim(), lim = +$('limite').value;
+  if (!nome) return alert('Informe o nome do cartão.');
+  let x = {
+    id: Date.now(),
+    nome,
+    banco: $('cartaoBanco').value.trim(),
+    limite: lim || 0,
+    fechamento: $('fechamento').value,
+    venc: $('venc').value
+  };
+  cartoes.push(x);
+  save('cartoes', cartoes);
+  $('cartaoNome').value = '';
+  $('cartaoBanco').value = '';
+  $('limite').value = '';
+  $('fechamento').value = '';
+  $('venc').value = '';
+  render();
+  alert('Cartão cadastrado!');
+}
+
+function addCompraCartao() {
+  let card = cartoes.find(c => String(c.id) === $('compraCartao').value),
+      valor = +$('compraValor').value,
+      n = Math.max(1, Math.floor(+$('compraN').value || 1)),
+      desc = $('compraDesc').value.trim(),
+      mes = $('compraMes').value,
+      due = $('compraVenc').value;
+  if (!card || !desc || valor <= 0 || !mes || !due) {
+    return alert('Preencha cartão, descrição, valor e dados da primeira fatura.');
+  }
+  let each = Math.round((valor / n) * 100) / 100,
+      rest = valor,
+      base = new Date(due + 'T12:00:00'),
+      ym = mes.split('-').map(Number);
+
+  for (let i = 0; i < n; i++) {
+    let amount = i === n - 1 ? Math.round(rest * 100) / 100 : each;
+    rest -= amount;
+    let d = new Date(base);
+    d.setMonth(d.getMonth() + i);
+    let mdate = new Date(ym[0], ym[1] - 1 + i, 1);
+    compras.push({
+      id: Date.now() + i,
+      cardId: card.id,
+      cartao: card.nome,
+      descricao: desc,
+      data: $('compraData').value,
+      categoria: $('compraCategoria').value,
+      valorTotal: valor,
+      n,
+      parcela: i + 1,
+      valorParcela: amount,
+      mes: mdate.getFullYear() + '-' + String(mdate.getMonth() + 1).padStart(2, '0'),
+      vencimento: d.toISOString().slice(0, 10),
+      pago: false
+    });
+  }
+  save('compras', compras);
+  ['compraDesc', 'compraValor'].forEach(id => $(id).value = '');
+  $('compraN').value = 1;
+  render();
+  alert('Compra e parcelas registradas no cartão ' + card.nome + '!');
+}
+
+function toggleCamposParcelaDivida() {
+  let temParc = $('divTemParcela')?.value === 'sim';
+  if ($('divBlocoParcelas')) $('divBlocoParcelas').style.display = temParc ? 'grid' : 'none';
+  if ($('divBlocoDataLivre')) $('divBlocoDataLivre').style.display = temParc ? 'none' : 'block';
+}
+
+function resumoItemDivida(d) {
+  let temParc = d.temParcela !== false && Array.isArray(d.parcelas) && d.parcelas.length > 0;
+  if (temParc) {
+    let totalParc = round2(d.parcelas.reduce((s, p) => s + Number(p.valor || 0), 0));
+    let valorTotal = round2(Number(d.valor || 0) > 0 ? Number(d.valor) : totalParc);
+    let pago = round2(d.parcelas.filter(p => p.pago).reduce((s, p) => s + Number(p.valor || 0), 0));
+    let saldo = d.quitado ? 0 : round2(d.parcelas.filter(p => !p.pago).reduce((s, p) => s + Number(p.valor || 0), 0));
+    return { temParc: true, valorTotal, pago, saldo, quitado: Boolean(d.quitado || (d.parcelas.length > 0 && d.parcelas.every(p => p.pago))) };
+  } else {
+    let pags = Array.isArray(d.pagamentos) ? d.pagamentos : [];
+    let pago = round2(pags.reduce((s, p) => s + Number(p.valor || 0), 0));
+    let valorTotal = round2(Number(d.valor || 0));
+    let saldo = 0;
+    if (!d.quitado) {
+      saldo = valorTotal > 0 ? round2(Math.max(0, valorTotal - pago)) : 0;
+    }
+    let quitado = Boolean(d.quitado || (valorTotal > 0 && pago >= valorTotal));
+    return { temParc: false, valorTotal, pago, saldo, quitado };
+  }
+}
+
+function addDivida() {
+  let nome = $('divNome').value.trim(),
+      pessoa = $('divPessoa').value.trim(),
+      temParcela = $('divTemParcela').value === 'sim',
+      valorRaw = $('divValor').value.trim(),
+      valor = valorRaw === '' ? 0 : round2(Math.max(0, Number(valorRaw) || 0)),
+      id = Date.now();
+
+  if (!nome || !pessoa) {
+    return alert('Preencha o nome da pessoa e a descrição.');
+  }
+
+  if (temParcela) {
+    let n = Math.max(1, Math.floor(+$('divParcelas').value || 1)),
+        venc = $('divVenc').value;
+    if (!venc) return alert('Informe a data do primeiro vencimento.');
+
+    let each = valor > 0 ? round2(valor / n) : 0,
+        rest = valor,
+        base = new Date(venc + 'T12:00:00'),
+        parcelas = [];
+
+    for (let i = 0; i < n; i++) {
+      let amount = valor > 0 ? (i === n - 1 ? round2(rest) : each) : 0;
+      rest -= amount;
+      let d = new Date(base);
+      d.setMonth(d.getMonth() + i);
+      parcelas.push({
+        numero: i + 1,
+        valor: amount,
+        vencimento: d.toISOString().slice(0, 10),
+        pago: false
+      });
+    }
+
+    dividas.unshift({
+      id,
+      direcao: $('divDirecao').value,
+      tipo: $('divTipo').value,
+      pessoa,
+      nome,
+      temParcela: true,
+      valorFixoInicial: valor > 0,
+      valor,
+      parcelas,
+      pagamentos: [],
+      quitado: false,
+      obs: $('divObs').value.trim()
+    });
+  } else {
+    let dataRegistro = $('divDataLivre').value || hojeISO;
+    dividas.unshift({
+      id,
+      direcao: $('divDirecao').value,
+      tipo: $('divTipo').value,
+      pessoa,
+      nome,
+      temParcela: false,
+      dataRegistro,
+      valor,
+      parcelas: [],
+      pagamentos: [],
+      quitado: false,
+      obs: $('divObs').value.trim()
+    });
+  }
+
+  save('dividas', dividas);
+  ['divNome', 'divPessoa', 'divValor', 'divObs'].forEach(k => $(k).value = '');
+  $('divParcelas').value = 1;
+  render();
+  if (url) syncAll(true);
+  alert('Registro salvo!');
+}
+
+function marcarParcelaDivida(id, num, checked) {
+  let x = dividas.find(d => d.id === id);
+  if (!x || !Array.isArray(x.parcelas)) return;
+  let p = x.parcelas.find(z => z.numero === num);
+  if (!p) return;
+  p.pago = checked;
+  p.dataPagamento = checked ? hojeISO : '';
+  save('dividas', dividas);
+  render();
+  if (url) syncAll(true);
+}
+
+function alterarValorParcelaDivida(id, num, novoValorStr) {
+  let x = dividas.find(d => d.id === id);
+  if (!x || !Array.isArray(x.parcelas)) return;
+  let p = x.parcelas.find(z => z.numero === num);
+  if (!p) return;
+  let novoVal = round2(Math.max(0, Number(novoValorStr) || 0));
+  p.valor = novoVal;
+
+  if (x.valorFixoInicial && Number(x.valor || 0) > 0) {
+    let jaDefinido = 0;
+    let abertas = [];
+    x.parcelas.forEach(item => {
+      if (item.pago || item.numero === num) {
+        jaDefinido += Number(item.valor || 0);
+      } else {
+        abertas.push(item);
+      }
+    });
+    if (abertas.length > 0) {
+      let restante = round2(Math.max(0, x.valor - jaDefinido));
+      let each = round2(restante / abertas.length);
+      let rem = restante;
+      abertas.forEach((item, idx) => {
+        let amt = idx === abertas.length - 1 ? round2(rem) : each;
+        rem -= amt;
+        item.valor = amt;
+      });
+    }
+  } else {
+    x.valor = round2(x.parcelas.reduce((s, item) => s + Number(item.valor || 0), 0));
+  }
+
+  save('dividas', dividas);
+  render();
+  if (url) syncAll(true);
+}
+
+function alterarValorTotalDividaLivre(id, novoTotalStr) {
+  let x = dividas.find(d => d.id === id);
+  if (!x) return;
+  x.valor = round2(Math.max(0, Number(novoTotalStr) || 0));
+  save('dividas', dividas);
+  render();
+  if (url) syncAll(true);
+}
+
+function adicionarAbatimentoDivida(id) {
+  let x = dividas.find(d => d.id === id);
+  if (!x) return;
+  let dataEl = $('divPagData_' + id),
+      valEl = $('divPagVal_' + id),
+      obsEl = $('divPagObs_' + id);
+  let data = dataEl?.value || hojeISO;
+  let valor = round2(Number(valEl?.value || 0));
+  let obs = (obsEl?.value || '').trim();
+
+  if (valor <= 0 || !Number.isFinite(valor)) {
+    return alert('Informe um valor válido para anotar.');
+  }
+  if (!Array.isArray(x.pagamentos)) x.pagamentos = [];
+  x.pagamentos.unshift({
+    id: Date.now(),
+    data,
+    valor,
+    obs
+  });
+  if (Number(x.valor || 0) > 0) {
+    let totalPago = round2(x.pagamentos.reduce((s, p) => s + Number(p.valor || 0), 0));
+    if (totalPago >= x.valor) x.quitado = true;
+  }
+  save('dividas', dividas);
+  render();
+  if (url) syncAll(true);
+}
+
+function removerAbatimentoDivida(divId, pagId) {
+  let x = dividas.find(d => d.id === divId);
+  if (!x || !Array.isArray(x.pagamentos)) return;
+  x.pagamentos = x.pagamentos.filter(p => p.id !== pagId);
+  if (Number(x.valor || 0) > 0) {
+    let totalPago = round2(x.pagamentos.reduce((s, p) => s + Number(p.valor || 0), 0));
+    if (totalPago < x.valor) x.quitado = false;
+  }
+  save('dividas', dividas);
+  render();
+  if (url) syncAll(true);
+}
+
+function toggleQuitadoDivida(id, checked) {
+  let x = dividas.find(d => d.id === id);
+  if (!x) return;
+  x.quitado = checked;
+  save('dividas', dividas);
+  render();
+  if (url) syncAll(true);
+}
+
+function marcarCompra(id, checked) {
+  let x = compras.find(d => d.id === id);
+  if (!x) return;
+  x.pago = checked;
+  save('compras', compras);
+  render();
+}
+
+// ======================================================
+// CONTAS FIXAS (EDIÇÃO + PAGAMENTO MENSAL + JUROS/DESCONTO)
+// ======================================================
+function getPagamentoFixaMes(fixa, mesRef) {
+  if (!fixa.pagamentos || typeof fixa.pagamentos !== 'object') {
+    fixa.pagamentos = {};
+  }
+  return fixa.pagamentos[mesRef] || null;
+}
+
+function calcularValorFinalFixa(fixa, pag) {
+  let base = round2(Number(fixa.valor || 0));
+  if (!pag) return base;
+  let juros = round2(Math.max(0, Number(pag.juros || 0)));
+  let desconto = round2(Math.max(0, Number(pag.desconto || 0)));
+  return round2(Math.max(0, base + juros - desconto));
+}
+
+function addFixa() {
+  let nome = $('fixNome').value.trim(),
+      valor = round2(Number($('fixValor').value || 0)),
+      venc = $('fixVenc').value.trim(),
+      editId = $('fixEditId').value;
+
+  if (!nome || valor <= 0) return alert('Preencha o nome e o valor mensal da conta.');
+
+  if (editId) {
+    let item = fixas.find(f => String(f.id) === String(editId));
+    if (item) {
+      item.nome = nome;
+      item.valor = valor;
+      item.venc = venc;
+    }
+    save('fixas', fixas);
+    cancelarEdicaoFixa();
+    render();
+    if (url) syncAll(true);
+    alert('Conta fixa atualizada!');
+  } else {
+    fixas.push({ id: Date.now(), nome, valor, venc, pagamentos: {} });
+    save('fixas', fixas);
+    $('fixNome').value = '';
+    $('fixValor').value = '';
+    $('fixVenc').value = '';
+    render();
+    if (url) syncAll(true);
+    alert('Conta fixa cadastrada!');
+  }
+}
+
+function editarFixa(id) {
+  let item = fixas.find(f => f.id === id);
+  if (!item) return;
+  $('fixEditId').value = item.id;
+  $('fixNome').value = item.nome || '';
+  $('fixValor').value = Number(item.valor || 0).toFixed(2);
+  $('fixVenc').value = item.venc || '';
+  $('fixFormTitulo').textContent = 'Editar conta fixa';
+  $('fixBtnSalvar').textContent = 'Salvar alterações';
+  $('fixBtnCancelar').classList.remove('hidden');
+  $('fixNome').focus();
+}
+
+function cancelarEdicaoFixa() {
+  $('fixEditId').value = '';
+  $('fixNome').value = '';
+  $('fixValor').value = '';
+  $('fixVenc').value = '';
+  $('fixFormTitulo').textContent = 'Adicionar conta fixa';
+  $('fixBtnSalvar').textContent = 'Salvar conta';
+  $('fixBtnCancelar').classList.add('hidden');
+}
+
+function togglePagoFixaMes(id, mesRef, checked) {
+  let item = fixas.find(f => f.id === id);
+  if (!item) return;
+  if (!item.pagamentos || typeof item.pagamentos !== 'object') item.pagamentos = {};
+  let atual = item.pagamentos[mesRef] || { pago: false, dataPagamento: '', juros: 0, desconto: 0 };
+  atual.pago = checked;
+  if (checked && !atual.dataPagamento) {
+    atual.dataPagamento = hojeISO;
+  }
+  item.pagamentos[mesRef] = atual;
+  save('fixas', fixas);
+  render();
+  if (url) syncAll(true);
+}
+
+function atualizarDetalheFixaMes(id, mesRef, campo, valor) {
+  let item = fixas.find(f => f.id === id);
+  if (!item) return;
+  if (!item.pagamentos || typeof item.pagamentos !== 'object') item.pagamentos = {};
+  let atual = item.pagamentos[mesRef] || { pago: false, dataPagamento: '', juros: 0, desconto: 0 };
+
+  if (campo === 'dataPagamento') {
+    atual.dataPagamento = valor;
+    if (valor && !atual.pago) atual.pago = true;
+  } else if (campo === 'juros') {
+    atual.juros = round2(Math.max(0, Number(valor) || 0));
+  } else if (campo === 'desconto') {
+    atual.desconto = round2(Math.max(0, Number(valor) || 0));
+  }
+
+  item.pagamentos[mesRef] = atual;
+  save('fixas', fixas);
+  render();
+  if (url) syncAll(true);
+}
+
+function addServico() {
+  let nome = $('servNome').value.trim(), valor = +$('servValor').value;
+  if (!nome || valor <= 0) return alert('Informe o nome do serviço e o valor unitário.');
+  servicos.push({ id: Date.now(), nome, valor, obs: $('servObs').value.trim() });
+  save('servicos', servicos);
+  $('servNome').value = '';
+  $('servValor').value = '';
+  $('servObs').value = '';
+  render();
+  alert('Serviço cadastrado!');
+}
+
+function addUsoServico() {
+  let srv = servicos.find(x => String(x.id) === $('usoServico').value),
+      data = $('usoData').value,
+      qtd = Math.max(1, Math.floor(+$('usoQtd').value || 1));
+  if (!srv || !data) return alert('Selecione um serviço e informe a data.');
+  usos.unshift({
+    id: Date.now(),
+    servicoId: srv.id,
+    nome: srv.nome,
+    valorUnitario: srv.valor,
+    quantidade: qtd,
+    total: Math.round(srv.valor * qtd * 100) / 100,
+    data,
+    status: $('usoStatus').value,
+    pago: $('usoPago').value === 'sim'
+  });
+  save('usos', usos);
+  $('usoQtd').value = 1;
+  render();
+  alert('Utilização registrada!');
+}
+
+function atualizarUso(id, campo, valor) {
+  let x = usos.find(u => u.id === id);
+  if (!x) return;
+  x[campo] = valor;
+  save('usos', usos);
+  render();
+}
+
+function calcularDataConclusaoMeta(dataInicioStr, numParcelas) {
+  if (!dataInicioStr) return '';
+  let n = Math.max(1, Math.floor(Number(numParcelas) || 1));
+  let base = new Date(dataInicioStr + 'T12:00:00');
+  if (isNaN(base.getTime())) return '';
+  base.setMonth(base.getMonth() + (n - 1));
+  return base.toISOString().slice(0, 10);
+}
+
+function atualizarPreviewMeta() {
+  let valor = Number($('metaValor')?.value || 0);
+  let n = Math.max(1, Math.floor(Number($('metaParcelas')?.value || 1)));
+  let inicio = $('metaInicio')?.value || '';
+  let conclusao = calcularDataConclusaoMeta(inicio, n);
+  if ($('metaConclusao')) $('metaConclusao').value = conclusao;
+  let parcela = n > 0 ? (valor / n) : 0;
+  if ($('metaPreview')) {
+    $('metaPreview').innerHTML = `Valor calculado por parcela (${n}x): <b>${br(parcela)}</b>` + (conclusao ? ` · Previsão de conclusão: <b>${conclusao}</b>` : '');
+  }
+}
+
+function addMeta() {
+  let nome = $('metaNome').value.trim();
+  let valor = Number($('metaValor').value);
+  let n = Math.max(1, Math.floor(Number($('metaParcelas').value) || 1));
+  let inicio = $('metaInicio').value;
+  if (!nome || valor <= 0 || !inicio) {
+    return alert('Preencha o nome da meta, o valor desejado, a quantidade de parcelas e a data de início.');
+  }
+
+  let each = Math.round((valor / n) * 100) / 100;
+  let rest = valor;
+  let base = new Date(inicio + 'T12:00:00');
+  let parcelas = [];
+
+  for (let i = 0; i < n; i++) {
+    let amount = i === n - 1 ? Math.round(rest * 100) / 100 : each;
+    rest -= amount;
+    let d = new Date(base);
+    d.setMonth(d.getMonth() +
