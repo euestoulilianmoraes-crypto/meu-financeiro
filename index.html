@@ -9,9 +9,14 @@
 :root{--bg:#f4f6f3;--card:#fff;--ink:#17251f;--muted:#68766f;--green:#245b43;--line:#e3e9e4;--red:#b34444;--gold:#b78a37;--header:#17251f}
 *{box-sizing:border-box}
 body{margin:0;background:var(--bg);color:var(--ink);font:15px system-ui,-apple-system,Segoe UI,sans-serif}
-header{background:var(--header);color:white;padding:22px 18px 18px;position:sticky;top:0;z-index:3}
-header .sub{color:#c5d2ca;font-size:12px;letter-spacing:1.3px}
-h1{margin:3px 0 0;font-size:24px}
+header{background:var(--header);color:white;padding:18px 18px 16px;position:sticky;top:0;z-index:3}
+.head-row{max-width:850px;margin:auto;display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
+header .sub{color:#c5d2ca;font-size:11px;letter-spacing:1.3px}
+h1{margin:2px 0 0;font-size:22px}
+.user-pill{background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.22);color:#fff;border-radius:999px;padding:7px 13px;font-size:12px;cursor:pointer;display:inline-flex;align-items:center;gap:6px}
+.user-pill:hover{background:rgba(255,255,255,.2)}
+.dot{width:8px;height:8px;border-radius:50%;background:#f5b041;display:inline-block}
+.dot.online{background:#4cd964}
 .wrap{max-width:850px;margin:auto;padding:16px}
 nav{display:flex;gap:7px;overflow:auto;padding:10px 0 15px}
 nav button{white-space:nowrap;border:1px solid var(--line);background:white;border-radius:22px;padding:9px 13px;color:var(--ink);cursor:pointer}
@@ -30,7 +35,7 @@ label{display:block;font-size:12px;color:var(--muted);margin:8px 0 5px}
 input,select,textarea{width:100%;padding:11px;border:1px solid #d8e1da;border-radius:10px;background:white;font:inherit;color:var(--ink)}
 button.primary{background:var(--green);color:white;border:0;border-radius:11px;padding:12px 15px;font-weight:650;width:100%;margin-top:12px;cursor:pointer}
 button.ghost{background:white;border:1px solid var(--line);border-radius:10px;padding:9px 12px;color:var(--ink);cursor:pointer}
-.hidden{display:none}
+.hidden{display:none!important}
 .item{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:11px 0;border-bottom:1px solid var(--line)}
 .item:last-child{border:0}
 .small{font-size:12px;color:var(--muted)}
@@ -43,11 +48,53 @@ button.ghost{background:white;border:1px solid var(--line);border-radius:10px;pa
 .badge-open{background:#fdecec;color:var(--red)}
 .badge-paid{background:#e7f3ed;color:var(--green)}
 input[type=color]{height:48px;padding:4px;cursor:pointer;background:var(--card)}
+.modal-bg{position:fixed;inset:0;background:rgba(15,25,20,.58);display:flex;align-items:center;justify-content:center;padding:16px;z-index:20}
+.modal-card{background:var(--card);border-radius:18px;max-width:460px;width:100%;padding:20px;box-shadow:0 18px 40px rgba(0,0,0,.22);max-height:92vh;overflow:auto}
 @media(max-width:600px){.grid,.grid-3,.cards-3{grid-template-columns:1fr}.value{font-size:20px}}
 </style>
 </head>
 <body>
-<header><div class="sub">CONTROLE FINANCEIRO PESSOAL</div><h1>Meu Financeiro</h1></header>
+<header>
+  <div class="head-row">
+    <div>
+      <div class="sub">CONTROLE FINANCEIRO PESSOAL</div>
+      <h1>Meu Financeiro</h1>
+    </div>
+    <button type="button" class="user-pill" onclick="abrirModalCloud()">
+      <span class="dot" id="cloudDot"></span>
+      <span id="cloudBadgeText">Conectar Usuário</span>
+    </button>
+  </div>
+</header>
+
+<div id="modalCloud" class="modal-bg hidden" onclick="if(event.target===this)fecharModalCloud()">
+  <div class="modal-card">
+    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px">
+      <h2 style="margin:0">Conta e Sincronização</h2>
+      <button type="button" class="ghost" style="padding:5px 10px" onclick="fecharModalCloud()">Fechar</button>
+    </div>
+    <p class="small">Use o mesmo <b>Usuário</b>, <b>PIN</b> e <b>URL do Firebase</b> no computador e no telemóvel para manter tudo sincronizado automaticamente.</p>
+    <label>URL do Firebase Realtime Database</label>
+    <input id="fbUrl" placeholder="https://seu-projeto-default-rtdb.firebaseio.com">
+    <div class="grid">
+      <div>
+        <label>Seu Usuário (ex.: lilian)</label>
+        <input id="fbUser" placeholder="Sem espaços ou acentos" autocomplete="username">
+      </div>
+      <div>
+        <label>Seu PIN (4 a 6 números)</label>
+        <input id="fbPin" type="password" inputmode="numeric" maxlength="8" placeholder="Ex.: 1234" autocomplete="current-password">
+      </div>
+    </div>
+    <button type="button" class="primary" onclick="conectarCloud()">Conectar e Sincronizar</button>
+    <div class="actions" style="margin-top:8px">
+      <button type="button" class="ghost" onclick="puxarDoFirebase()">Atualizar agora</button>
+      <button type="button" class="ghost" onclick="desconectarCloud()">Sair da conta</button>
+    </div>
+    <p id="fbStatus" class="small" style="margin-top:10px">Modo local ativo (ainda não conectado à nuvem).</p>
+  </div>
+</div>
+
 <div class="wrap">
 <nav id="nav">
   <button class="active" data-tab="inicio">Visão geral</button>
@@ -61,7 +108,7 @@ input[type=color]{height:48px;padding:4px;cursor:pointer;background:var(--card)}
   <button data-tab="servicos">Serviços utilizados</button>
   <button data-tab="metas">Metas</button>
   <button data-tab="rel">Relatórios</button>
-  <button data-tab="config">Planilha</button>
+  <button data-tab="config">Planilha / Nuvem</button>
   <button data-tab="aparencia">Aparência</button>
 </nav>
 
@@ -75,7 +122,7 @@ input[type=color]{height:48px;padding:4px;cursor:pointer;background:var(--card)}
   <div class="panel"><h2>Resumo do mês</h2><div id="resumo" class="small">Adicione suas movimentações para começar.</div></div>
   <div class="panel"><h2>Tudo que gastei no mês</h2><div id="tudoGastoMes" class="small">Nenhum gasto registrado neste mês.</div></div>
   <div class="panel"><h2>Últimas movimentações</h2><div id="recentes" class="small">Nenhum lançamento ainda.</div></div>
-  <div class="notice">Seus dados ficam salvos neste navegador/dispositivo. Use “Enviar registros pendentes” na aba Planilha para sincronizar os dados com o Google Planilhas.</div>
+  <div class="notice" id="inicioAvisoSync">Clique em <b>Conectar Usuário</b> no topo para vincular seu usuário e sincronizar automaticamente entre computador e telemóvel.</div>
 </section>
 
 <section id="devedor" class="hidden">
@@ -363,8 +410,14 @@ input[type=color]{height:48px;padding:4px;cursor:pointer;background:var(--card)}
 
 <section id="config" class="hidden">
   <div class="panel">
-    <h2>Conectar ao Google Planilhas</h2>
-    <p class="small">Para sincronização automática, crie uma planilha no Google Planilhas, abra Extensões → Apps Script, cole o código de integração fornecido e publique como aplicativo da web. Depois cole aqui a URL do aplicativo publicado.</p>
+    <h2>Sincronização em Tempo Real (Firebase)</h2>
+    <p class="small">Conecte seu Usuário e PIN para que tudo o que você fizer no computador apareça na hora no telemóvel e vice-versa.</p>
+    <button class="primary" onclick="abrirModalCloud()">Configurar Usuário e Nuvem</button>
+    <p id="cloudResumoConfig" class="small" style="margin-top:8px">Ainda não conectado.</p>
+  </div>
+  <div class="panel">
+    <h2>Conectar ao Google Planilhas (Opcional)</h2>
+    <p class="small">Se desejar também enviar uma cópia para uma planilha do Google, cole aqui a URL do Apps Script.</p>
     <label>URL do Apps Script</label><input id="scriptUrl" placeholder="https://script.google.com/macros/s/.../exec">
     <button class="primary" onclick="salvarUrl()">Salvar URL</button>
     <button class="ghost" style="width:100%;margin-top:9px" onclick="syncAll()">Enviar registros pendentes</button>
@@ -372,7 +425,7 @@ input[type=color]{height:48px;padding:4px;cursor:pointer;background:var(--card)}
   </div>
   <div class="panel">
     <h2>Privacidade e backup</h2>
-    <p class="small">Os dados são guardados no armazenamento local deste navegador. Exporte CSV regularmente e evite usar em aparelhos compartilhados.</p>
+    <p class="small">Exporte um backup JSON sempre que quiser guardar uma cópia de segurança no seu aparelho.</p>
     <button class="ghost" onclick="backup()">Baixar backup JSON</button>
   </div>
 </section>
@@ -397,7 +450,7 @@ input[type=color]{height:48px;padding:4px;cursor:pointer;background:var(--card)}
   </div>
 </section>
 
-<div class="footer">Meu Financeiro · versão corrigida · Seus dados permanecem no seu dispositivo até exportar ou sincronizar.</div>
+<div class="footer">Meu Financeiro · Sincronização Multi-Dispositivo · Seus dados permanecem protegidos pelo seu Usuário e PIN.</div>
 </div>
 
 <script>
@@ -413,7 +466,10 @@ const load = (k, d = []) => {
     return d;
   }
 };
-const save = (k, v) => localStorage.setItem('mf_' + k, JSON.stringify(v));
+const save = (k, v) => {
+  localStorage.setItem('mf_' + k, JSON.stringify(v));
+  agendarPushFirebase();
+};
 
 const CORES_PADRAO = { bg: '#f4f6f3', card: '#ffffff', ink: '#17251f', header: '#17251f', green: '#245b43', line: '#e3e9e4' };
 
@@ -461,6 +517,212 @@ let movs = load('movs'),
     usos = load('usos'),
     metas = load('metas'),
     url = localStorage.getItem('mf_url') || '';
+
+// ======================================================
+// SINCRONIZAÇÃO EM TEMPO REAL (FIREBASE + USUÁRIO/PIN)
+// ======================================================
+let cloudCfg = (() => {
+  try { return JSON.parse(localStorage.getItem('mf_cloud_cfg') || 'null') || { url: '', user: '', pin: '' }; }
+  catch { return { url: '', user: '', pin: '' }; }
+})();
+let pushTimer = null;
+let lastSyncedHash = '';
+
+function normalizarUser(u) {
+  return String(u || '').trim().toLowerCase().replace(/[^a-z0-9_-]/g, '');
+}
+
+function getFirebaseEndpoint() {
+  let base = String(cloudCfg.url || '').trim().replace(/\/+$/, '');
+  let u = normalizarUser(cloudCfg.user);
+  let p = String(cloudCfg.pin || '').trim();
+  if (!base || !u || !p) return '';
+  let key = u + '_' + p.replace(/[^a-zA-Z0-9_-]/g, '');
+  return `${base}/usuarios/${encodeURIComponent(key)}.json`;
+}
+
+function coletarSnapshotCompleto() {
+  return {
+    movs, cartoes, compras, acordos, dividas, fixas, servicos, usos, metas,
+    benef: load('benef', []),
+    updatedAt: Date.now()
+  };
+}
+
+function aplicarSnapshotRemoto(snap) {
+  if (!snap || typeof snap !== 'object') return;
+  movs = Array.isArray(snap.movs) ? snap.movs : [];
+  cartoes = Array.isArray(snap.cartoes) ? snap.cartoes : [];
+  compras = Array.isArray(snap.compras) ? snap.compras : [];
+  acordos = Array.isArray(snap.acordos) ? snap.acordos : [];
+  dividas = Array.isArray(snap.dividas) ? snap.dividas : [];
+  fixas = Array.isArray(snap.fixas) ? snap.fixas : [];
+  servicos = Array.isArray(snap.servicos) ? snap.servicos : [];
+  usos = Array.isArray(snap.usos) ? snap.usos : [];
+  metas = Array.isArray(snap.metas) ? snap.metas : [];
+  let benef = Array.isArray(snap.benef) ? snap.benef : [];
+
+  localStorage.setItem('mf_movs', JSON.stringify(movs));
+  localStorage.setItem('mf_cartoes', JSON.stringify(cartoes));
+  localStorage.setItem('mf_compras', JSON.stringify(compras));
+  localStorage.setItem('mf_acordos', JSON.stringify(acordos));
+  localStorage.setItem('mf_dividas', JSON.stringify(dividas));
+  localStorage.setItem('mf_fixas', JSON.stringify(fixas));
+  localStorage.setItem('mf_servicos', JSON.stringify(servicos));
+  localStorage.setItem('mf_usos', JSON.stringify(usos));
+  localStorage.setItem('mf_metas', JSON.stringify(metas));
+  localStorage.setItem('mf_benef', JSON.stringify(benef));
+
+  lastSyncedHash = JSON.stringify({ movs, cartoes, compras, acordos, dividas, fixas, servicos, usos, metas, benef });
+  render();
+}
+
+function atualizarBadgeCloud(textoExtra = '') {
+  let ep = getFirebaseEndpoint();
+  let dot = $('cloudDot');
+  let badge = $('cloudBadgeText');
+  let resumoCfg = $('cloudResumoConfig');
+  let aviso = $('inicioAvisoSync');
+
+  if (ep) {
+    if (dot) dot.classList.add('online');
+    if (badge) badge.textContent = '@' + normalizarUser(cloudCfg.user) + (textoExtra ? ' · ' + textoExtra : '');
+    if (resumoCfg) resumoCfg.textContent = `Conectado como @${normalizarUser(cloudCfg.user)} · Sincronização automática ativa.`;
+    if (aviso) aviso.innerHTML = `Sincronizado na nuvem como <b>@${esc(normalizarUser(cloudCfg.user))}</b>. Tudo que você lançar aqui aparece automaticamente nos seus outros dispositivos.`;
+  } else {
+    if (dot) dot.classList.remove('online');
+    if (badge) badge.textContent = 'Conectar Usuário';
+    if (resumoCfg) resumoCfg.textContent = 'Ainda não conectado.';
+  }
+}
+
+function abrirModalCloud() {
+  $('fbUrl').value = cloudCfg.url || '';
+  $('fbUser').value = cloudCfg.user || '';
+  $('fbPin').value = cloudCfg.pin || '';
+  $('modalCloud').classList.remove('hidden');
+}
+
+function fecharModalCloud() {
+  $('modalCloud').classList.add('hidden');
+}
+
+function agendarPushFirebase() {
+  if (!getFirebaseEndpoint()) return;
+  clearTimeout(pushTimer);
+  atualizarBadgeCloud('salvando...');
+  pushTimer = setTimeout(() => enviarParaFirebase(true), 600);
+}
+
+async function enviarParaFirebase(silencioso = false) {
+  let ep = getFirebaseEndpoint();
+  if (!ep) return;
+  try {
+    let snap = coletarSnapshotCompleto();
+    let hashAtual = JSON.stringify({
+      movs: snap.movs, cartoes: snap.cartoes, compras: snap.compras,
+      acordos: snap.acordos, dividas: snap.dividas, fixas: snap.fixas,
+      servicos: snap.servicos, usos: snap.usos, metas: snap.metas, benef: snap.benef
+    });
+    lastSyncedHash = hashAtual;
+    let res = await fetch(ep, {
+      method: 'PUT',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify(snap)
+    });
+    if (!res.ok) throw new Error('Erro HTTP ' + res.status);
+    atualizarBadgeCloud('online');
+    if ($('fbStatus')) $('fbStatus').textContent = 'Sincronizado com sucesso às ' + new Date().toLocaleTimeString('pt-BR') + '.';
+  } catch (e) {
+    atualizarBadgeCloud('erro');
+    if ($('fbStatus')) $('fbStatus').textContent = 'Falha ao enviar: ' + e.message;
+    if (!silencioso) alert('Não foi possível salvar na nuvem: ' + e.message);
+  }
+}
+
+async function puxarDoFirebase(silencioso = false) {
+  let ep = getFirebaseEndpoint();
+  if (!ep) {
+    if (!silencioso) alert('Preencha a URL do Firebase, o Usuário e o PIN primeiro.');
+    return false;
+  }
+  try {
+    let res = await fetch(ep + '?t=' + Date.now());
+    if (!res.ok) throw new Error('Erro HTTP ' + res.status + ' (confira a URL e as regras do Firebase)');
+    let data = await res.json();
+    let temDadosLocais = (movs.length + cartoes.length + compras.length + acordos.length + dividas.length + fixas.length + servicos.length + usos.length + metas.length + load('benef', []).length) > 0;
+
+    if (data && typeof data === 'object') {
+      let hashRemoto = JSON.stringify({
+        movs: data.movs || [], cartoes: data.cartoes || [], compras: data.compras || [],
+        acordos: data.acordos || [], dividas: data.dividas || [], fixas: data.fixas || [],
+        servicos: data.servicos || [], usos: data.usos || [], metas: data.metas || [], benef: data.benef || []
+      });
+      if (hashRemoto !== lastSyncedHash) {
+        aplicarSnapshotRemoto(data);
+      }
+      atualizarBadgeCloud('online');
+      if ($('fbStatus')) $('fbStatus').textContent = 'Dados atualizados às ' + new Date().toLocaleTimeString('pt-BR') + '.';
+      if (!silencioso) alert('Dados baixados e atualizados com sucesso!');
+      return true;
+    } else if (temDadosLocais) {
+      // Primeira conexão neste usuário com dados locais já existentes: envia para a nuvem
+      await enviarParaFirebase(true);
+      if ($('fbStatus')) $('fbStatus').textContent = 'Conta criada na nuvem e dados locais enviados!';
+      if (!silencioso) alert('Conta conectada! Seus dados atuais foram enviados para a nuvem.');
+      return true;
+    } else {
+      atualizarBadgeCloud('online');
+      if ($('fbStatus')) $('fbStatus').textContent = 'Conta conectada! Nenhum registro anterior encontrado na nuvem.';
+      if (!silencioso) alert('Conta conectada com sucesso!');
+      return true;
+    }
+  } catch (e) {
+    atualizarBadgeCloud('erro');
+    if ($('fbStatus')) $('fbStatus').textContent = 'Erro de conexão: ' + e.message;
+    if (!silencioso) alert('Erro ao conectar: ' + e.message);
+    return false;
+  }
+}
+
+async function conectarCloud() {
+  let uUrl = $('fbUrl').value.trim().replace(/\/+$/, '');
+  let uName = normalizarUser($('fbUser').value);
+  let uPin = $('fbPin').value.trim();
+
+  if (!uUrl.startsWith('https://')) {
+    return alert('Cole a URL completa do Firebase (começando com https://...).');
+  }
+  if (uName.length < 3) {
+    return alert('Escolha um nome de usuário com pelo menos 3 letras ou números.');
+  }
+  if (uPin.length < 4) {
+    return alert('Informe um PIN de pelo menos 4 dígitos.');
+  }
+
+  cloudCfg = { url: uUrl, user: uName, pin: uPin };
+  localStorage.setItem('mf_cloud_cfg', JSON.stringify(cloudCfg));
+  $('fbStatus').textContent = 'Conectando...';
+  let ok = await puxarDoFirebase(false);
+  if (ok) fecharModalCloud();
+}
+
+function desconectarCloud() {
+  if (!confirm('Desconectar este aparelho da nuvem? Os dados permanecem salvos localmente neste navegador.')) return;
+  cloudCfg = { url: '', user: '', pin: '' };
+  localStorage.removeItem('mf_cloud_cfg');
+  atualizarBadgeCloud();
+  $('fbStatus').textContent = 'Desconectado da nuvem.';
+}
+
+// Sincroniza automaticamente ao abrir, ao voltar para a aba e a cada 15 segundos
+window.addEventListener('focus', () => { if (getFirebaseEndpoint()) puxarDoFirebase(true); });
+document.addEventListener('visibilitychange', () => {
+  if (!document.hidden && getFirebaseEndpoint()) puxarDoFirebase(true);
+});
+setInterval(() => {
+  if (!document.hidden && getFirebaseEndpoint()) puxarDoFirebase(true);
+}, 15000);
 
 const hojeISO = new Date().toISOString().slice(0, 10);
 $('usoData').value = hojeISO;
@@ -529,9 +791,6 @@ function del(k, id) {
   render();
 }
 
-// ======================================================
-// CONTAS E PARCELAS (NEGOCIAÇÕES / PARCELAMENTOS)
-// ======================================================
 function calcularTerminoAcordo(primeiraDataStr, numParcelas) {
   if (!primeiraDataStr) return '';
   let n = Math.max(1, Math.floor(Number(numParcelas) || 1));
@@ -899,7 +1158,6 @@ function alterarValorParcelaDivida(id, num, novoValorStr) {
   let novoVal = round2(Math.max(0, Number(novoValorStr) || 0));
   p.valor = novoVal;
 
-  // Se tinha valor total definido inicialmente, recalcula as parcelas restantes não pagas; senão soma o total pelas parcelas
   if (x.valorFixoInicial && Number(x.valor || 0) > 0) {
     let jaDefinido = 0;
     let abertas = [];
@@ -1315,7 +1573,6 @@ function benefitBalances() {
 function coletarContasMes(mesRef) {
   let itens = [];
 
-  // 1. Lançamentos de Despesa no mês (exceto Vale / VA / VR)
   movs.forEach(x => {
     if (x.tipo === 'Despesa' && x.data?.slice(0, 7) === mesRef && !isFormaVale(x.forma)) {
       itens.push({
@@ -1328,7 +1585,6 @@ function coletarContasMes(mesRef) {
     }
   });
 
-  // 2. Parcelas de Cartões no mês
   compras.forEach(c => {
     let mesFatura = c.mes || (c.vencimento ? c.vencimento.slice(0, 7) : '');
     if (mesFatura === mesRef) {
@@ -1342,7 +1598,6 @@ function coletarContasMes(mesRef) {
     }
   });
 
-  // 3. Contas e parcelas (Negociações / Parcelamentos) com parcela no mês
   acordos.forEach(ac => {
     if (Array.isArray(ac.parcelas)) {
       ac.parcelas.forEach(p => {
@@ -1361,7 +1616,6 @@ function coletarContasMes(mesRef) {
     }
   });
 
-  // 4. Contas fixas (recorrentes todo mês)
   fixas.forEach(f => {
     itens.push({
       origem: 'Contas fixas',
@@ -1372,7 +1626,6 @@ function coletarContasMes(mesRef) {
     });
   });
 
-  // 5. Fiados e empréstimos ("Eu tenho a pagar") — com ou sem parcelas fixas
   dividas.forEach(d => {
     if (d.direcao !== 'pagar') return;
     let info = resumoItemDivida(d);
@@ -1389,7 +1642,6 @@ function coletarContasMes(mesRef) {
         }
       });
     } else {
-      // Pagamentos avulsos realizados neste mês
       (d.pagamentos || []).forEach(pg => {
         if (pg.data?.slice(0, 7) === mesRef) {
           itens.push({
@@ -1401,7 +1653,6 @@ function coletarContasMes(mesRef) {
           });
         }
       });
-      // Saldo ainda em aberto (aparece no mês do registro ou no mês atual se continuar pendente)
       let mesRegistro = d.dataRegistro ? d.dataRegistro.slice(0, 7) : hojeISO.slice(0, 7);
       if (!info.quitado && info.saldo > 0 && mesRef === mesRegistro) {
         itens.push({
@@ -1415,7 +1666,6 @@ function coletarContasMes(mesRef) {
     }
   });
 
-  // 6. Serviços utilizados no mês
   usos.forEach(u => {
     if (u.data?.slice(0, 7) === mesRef) {
       itens.push({
@@ -1450,7 +1700,6 @@ function render() {
   $('recentes').innerHTML = movs.slice(0, 5).map(rowMov).join('') || 'Nenhum lançamento ainda.';
   $('listaMov').innerHTML = movs.map(rowMov).join('') || 'Nenhum lançamento.';
 
-  // Atualiza aba Devedor no mês
   let mesDev = $('devedorMes').value || month;
   let itensDev = coletarContasMes(mesDev);
   let totalDev = itensDev.reduce((s, x) => s + x.valor, 0);
@@ -1472,7 +1721,6 @@ function render() {
     `<div class="item"><span><b>${esc(x.titulo)}</b><div class="small">${esc(x.origem)} · ${esc(x.sub)} · ${x.pago ? 'Pago/Efetivado' : 'Em aberto'}</div></span><b class="red">${br(x.valor)}</b></div>`
   ).join('') || 'Nenhuma conta encontrada neste mês.';
 
-  // Atualiza aba Contas e parcelas (Negociações / Parcelamentos)
   acordos.forEach(recalcularAcordo);
   let totalDividasNeg = round2(acordos.reduce((s, a) => s + Number(a.valorNegociado || 0), 0));
   let totalRestanteDividas = round2(acordos.reduce((s, a) => s + Number(a.saldoDivida || 0), 0));
@@ -1732,7 +1980,7 @@ function esc(s) {
 
 function exportarCSV() {
   let rows = [['Tipo', 'Data', 'Descrição', 'Valor', 'Categoria', 'Forma', 'Observação'], ...movs.map(x => [x.tipo, x.data, x.descricao, x.valor.toFixed(2).replace('.', ','), x.categoria, x.forma, x.obs || ''])];
-  let csv = '﻿' + rows.map(r => r.map(v => '"' + String(v).replace(/"/g, '""') + '"').join(';')).join('\r\n');
+  let csv = '\ufeff' + rows.map(r => r.map(v => '"' + String(v).replace(/"/g, '""') + '"').join(';')).join('\r\n');
   download('meu-financeiro-lancamentos.csv', csv, 'text/csv;charset=utf-8');
 }
 
@@ -1811,7 +2059,9 @@ async function syncAll(silencioso = false) {
 }
 
 aplicarTema(JSON.parse(localStorage.getItem('mf_cores') || 'null') || CORES_PADRAO);
+atualizarBadgeCloud();
 render();
+if (getFirebaseEndpoint()) puxarDoFirebase(true);
 </script>
 </body>
 </html>
